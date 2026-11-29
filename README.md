@@ -23,11 +23,20 @@ Built with **Laravel 10**, **MySQL** and **Bootstrap 5** for a university group 
 
 | Tool | Version | Notes |
 | --- | --- | --- |
-| PHP | 8.1 or higher | Laravel 10 minimum |
+| PHP | **8.3.x** | Course minimum. Laravel 10 supports 8.1–8.3 — do not use 8.4 |
 | Composer | any recent version | Installed with Laragon |
 | MySQL | 5.7+ / MariaDB 10.3+ | Run through Laragon |
 | Laragon | any | Runs PHP, MySQL and Composer together |
 | Git | any | |
+| **Google Chrome** | latest | The course requires Chrome for development and testing |
+
+Check your version before you start:
+
+```
+php -v
+```
+
+It must say **PHP 8.3.x**. If it shows 8.1 or 8.2, switch it in Laragon: **Menu → PHP → Version → 8.3.x**, then restart Laragon.
 
 ---
 
@@ -152,6 +161,7 @@ Read **[CONVENTIONS.md](CONVENTIONS.md)** before your first pull request — it 
 | `No application encryption key has been specified` | Do step 5: `php artisan key:generate` |
 | Composer warns about 5 security advisories | Expected. Laravel 10 is end-of-life; the project is pinned to it deliberately |
 | `LF will be replaced by CRLF` warning | Harmless Windows line-ending notice. Ignore it |
+| `php -v` shows 8.1 or 8.2 | Wrong PHP version active | Laragon → Menu → PHP → Version → 8.3.x, then restart Laragon |
 
 ---
 
