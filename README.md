@@ -1,6 +1,6 @@
-# FnBStock
+# CaféStock
 
-A stock management web application for food and beverage businesses — restaurants, cafés, bars, bakeries and catering kitchens. It tracks what you hold, what is running low, and what is about to expire.
+A small web application that helps a café kitchen track its ingredients — what is in stock, what is running low, and what is about to expire.
 
 Built with **Laravel 10**, **MySQL** and **Bootstrap 5** for a university group project. All data is fake.
 
@@ -9,23 +9,13 @@ Built with **Laravel 10**, **MySQL** and **Bootstrap 5** for a university group 
 ## What it does
 
 - **Login** — register, login and logout. Every other page requires a login.
-- **Categories and Suppliers** — full add / view / edit / delete. Categories cover the whole F&B range, from fresh produce to packaging.
-- **Items** — name, unit, quantity, low-stock level, expiry date, category and supplier. Items can be ingredients, beverages or supplies.
-- **Stock log** — record stock in and stock out. The item's quantity updates automatically.
+- **Categories and Suppliers** — full add / view / edit / delete.
+- **Ingredients** — name, unit, quantity, low-stock level, expiry date, category and supplier.
+- **Stock log** — record stock in and stock out. The ingredient's quantity updates automatically.
 - **Status badges** — Expired (red), Expiring soon (yellow, within 7 days), Low stock (orange).
 - **Search and filter** — by name, category, supplier and status.
 - **PDF export** — the stock list, with quantities, expiry dates and status.
-- **Dashboard** — total items, low-stock count, expiring-soon count, and the five most recent stock records.
-
-### Example categories
-
-| Category | Example items |
-| --- | --- |
-| Beverages | Coffee beans, bottled water, syrup |
-| Dry Goods | Flour, rice, sugar, pasta |
-| Fresh Produce | Tomatoes, lettuce, lemons |
-| Meat & Dairy | Chicken, beef, milk, cheese |
-| Packaging & Supplies | Cups, napkins, cleaning spray |
+- **Dashboard** — total ingredients, low-stock count, expiring-soon count, and the five most recent stock records.
 
 ---
 
@@ -119,7 +109,7 @@ php artisan migrate
 
 ### 8. Run it
 
-Click **Start All** in Laragon, then open the project in your browser at the address Laragon shows next to it.
+Click **Start All** in Laragon, then open the project in your browser at the address Laragon shows next to it — usually `http://cafestock.test`.
 
 Alternatively run `php artisan serve` and open `http://127.0.0.1:8000`.
 
@@ -171,8 +161,7 @@ Read **[CONVENTIONS.md](CONVENTIONS.md)** before your first pull request — it 
 | `No application encryption key has been specified` | Do step 5: `php artisan key:generate` |
 | Composer warns about 5 security advisories | Expected. Laravel 10 is end-of-life; the project is pinned to it deliberately |
 | `LF will be replaced by CRLF` warning | Harmless Windows line-ending notice. Ignore it |
-| `php -v` shows 8.1 or 8.2 | Wrong PHP version active — switch it: Laragon → Menu → PHP → Version → 8.3.x, then restart |
-| `'php' is not recognized` | You're in VS Code's terminal. Use Laragon's Terminal instead |
+| `php -v` shows 8.1 or 8.2 | Wrong PHP version active | Laragon → Menu → PHP → Version → 8.3.x, then restart Laragon |
 
 ---
 
@@ -182,7 +171,7 @@ Read **[CONVENTIONS.md](CONVENTIONS.md)** before your first pull request — it 
 | --- | --- |
 | 1 | Backend lead and project manager — repository, database design, authentication |
 | 2 | Interface and navigation — layout, navbar, badges, dashboard |
-| 3 | Items, categories and suppliers — CRUD, validation, search, status rule |
+| 3 | Ingredients, categories and suppliers — CRUD, validation, search, status rule |
 | 4 | Stock log and PDF export |
 | 5 | Documentation, testing and slides |
 

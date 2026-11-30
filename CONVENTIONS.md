@@ -1,4 +1,4 @@
-# FnBStock — Team Conventions
+# CaféStock — Team Conventions
 
 One page. Read this before your first pull request.
 
@@ -10,14 +10,12 @@ One page. Read this before your first pull request.
 | --- | --- | --- |
 | Database table | plural, snake_case | `stock_records` |
 | Model | singular, PascalCase | `StockRecord` |
-| Controller | singular + `Controller` | `ItemController` |
-| Route name | `module.action` | `items.index` |
-| Blade view | `module/action` | `items/index.blade.php` |
-| Branch | `type/short-description` | `feature/items-crud` |
+| Controller | singular + `Controller` | `IngredientController` |
+| Route name | `module.action` | `ingredients.index` |
+| Blade view | `module/action` | `ingredients/index.blade.php` |
+| Branch | `type/short-description` | `feature/ingredients-crud` |
 
 Branch prefixes: `feature/`, `fix/`, `docs/`.
-
-> **Vocabulary note:** the system tracks **items**, not ingredients. An item can be an ingredient, a drink, or a supply — a bottle of syrup and a box of paper cups are both items.
 
 ---
 
@@ -26,8 +24,8 @@ Branch prefixes: `feature/`, `fix/`, `docs/`.
 Everyone adds routes to `routes/web.php`. Add **only your own lines**, grouped under a comment with your module name, and merge quickly — this file is the most common source of conflicts.
 
 ```php
-// --- Items, Categories, Suppliers (Member 3) ---
-Route::resource('items', ItemController::class);
+// --- Ingredients, Categories, Suppliers (Member 3) ---
+Route::resource('ingredients', IngredientController::class);
 ```
 
 Use resource routes: `index`, `create`, `store`, `show`, `edit`, `update`, `destroy`.
@@ -39,7 +37,7 @@ Use resource routes: `index`, `create`, `store`, `show`, `edit`, `update`, `dest
 **One short comment above every method**, saying what it does in plain words. Not what the code does — what the *user* gets.
 
 ```php
-// Show the item list with search, filters and pagination
+// Show the ingredient list with search, filters and pagination
 public function index()
 {
     // ...
@@ -68,7 +66,6 @@ Do not write your own button, table or badge styles. If something is missing, as
 - **Bootstrap 5**, installed via the Laravel UI package
 - Brand colours: _[Member 2 to fill in]_
 - Page-specific CSS goes in the one shared stylesheet, not inline in Blade
-- Test in **Google Chrome** — the course requires it
 
 ---
 
@@ -87,7 +84,7 @@ Need a new field? Post it in the group chat, wait for approval, then Member 1 ad
 | `routes/web.php` | everyone — but add only your own lines |
 | `resources/views/layouts/` | Member 2 |
 | `database/migrations/` | Member 1 |
-| `app/Models/Item.php` | Member 3 (Member 4 reads it) |
+| `app/Models/Ingredient.php` | Member 3 (Member 4 reads it) |
 | `docs/` | Member 5 |
 
 ---
