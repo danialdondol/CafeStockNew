@@ -101,10 +101,17 @@ DB_PASSWORD=
 
 An empty password is normal on a default Laragon install.
 
-### 7. Build the tables
+### 7. Build the tables and load the demo data
 
 ```
-php artisan migrate
+php artisan migrate --seed
+```
+
+You should see 8 migrations finish, then:
+
+```
+Seeded 5 categories, 3 suppliers, 15 ingredients, 20 stock records.
+Demo login: demo@cafestock.test / cafestock123
 ```
 
 ### 8. Run it
@@ -117,11 +124,22 @@ Alternatively run `php artisan serve` and open `http://127.0.0.1:8000`.
 
 ## Demo account
 
-The demo seeder is still being written. Once it lands, this section will list the login details, and you will be able to load the fake data with:
+| | |
+| --- | --- |
+| **Email** | `demo@cafestock.test` |
+| **Password** | `cafestock123` |
+
+Load the fake data at any time:
 
 ```
 php artisan migrate:fresh --seed
 ```
+
+That drops every table, rebuilds it, and fills it with 5 categories, 3 suppliers, 15 ingredients and 20 stock records.
+
+> **This wipes everything**, including any account you registered yourself. The demo account above is recreated each time.
+
+The seeded data is chosen so every status badge appears: 2 expired, 5 expiring soon, 3 low stock, 5 normal.
 
 ---
 
