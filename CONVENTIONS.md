@@ -24,8 +24,17 @@ Branch prefixes: `feature/`, `fix/`, `docs/`.
 Everyone adds routes to `routes/web.php`. Add **only your own lines**, grouped under a comment with your module name, and merge quickly — this file is the most common source of conflicts.
 
 ```php
-// --- Ingredients, Categories, Suppliers (Member 3) ---
+// --- Categories (Member 1) ---
+Route::resource('categories', CategoryController::class);
+
+// --- Ingredients (Member 3) ---
 Route::resource('ingredients', IngredientController::class);
+
+// --- Stock log and PDF (Member 4) ---
+Route::get('stock-records', [StockRecordController::class, 'index'])->name('stock-records.index');
+
+// --- Suppliers (Member 4) ---
+Route::resource('suppliers', SupplierController::class);
 ```
 
 Use resource routes: `index`, `create`, `store`, `show`, `edit`, `update`, `destroy`.
@@ -83,9 +92,23 @@ Need a new field? Post it in the group chat, wait for approval, then Member 1 ad
 | --- | --- |
 | `routes/web.php` | everyone — but add only your own lines |
 | `resources/views/layouts/` | Member 2 |
+| `resources/views/partials/` | Member 2 |
+| `app/Models/Category.php` | Member 1 |
+| `app/Models/Ingredient.php` | Member 3 |
+| `app/Models/Supplier.php` | Member 4 |
+| `app/Models/StockRecord.php` | Member 4 |
 | `database/migrations/` | Member 1 |
-| `app/Models/Ingredient.php` | Member 3 (Member 4 reads it) |
 | `docs/` | Member 5 |
+
+### Who owns which module
+
+| Module | Owner |
+| --- | --- |
+| Authentication, categories | Member 1 |
+| Layout, navbar, badges, dashboard, shared partials | Member 2 |
+| Ingredients (list, search, filters, status rule) | Member 3 |
+| Suppliers, stock log, PDF export | Member 4 |
+| Account profile, docs, testing, slides | Member 5 |
 
 ---
 
