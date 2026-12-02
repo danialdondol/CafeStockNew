@@ -68,7 +68,21 @@ composer install
 
 > This downloads Laravel and everything it needs into a `vendor` folder. It takes a minute. That folder is **never** committed to GitHub.
 
-### 4. Create your private environment file
+### 4. Build the front-end assets
+
+```
+npm install
+```
+
+```
+npm run build
+```
+
+> **Why?** The layout loads Bootstrap 5 through Vite. The `public/build` folder is not committed — so a fresh clone has **no CSS** until you build it. Skip this step and your pages will either look completely unstyled or fail with *"Vite manifest not found"*.
+>
+> You run this **once per laptop**. Run `npm run build` again only if you change something in `resources/sass/`.
+
+### 5. Create your private environment file
 
 ```
 copy .env.example .env
@@ -76,7 +90,7 @@ copy .env.example .env
 
 This gives you your own `.env`. It is ignored by Git — each person has their own, and it never goes to GitHub.
 
-### 5. Generate your application key
+### 6. Generate your application key
 
 ```
 php artisan key:generate
@@ -84,7 +98,7 @@ php artisan key:generate
 
 You should see *"Application key set successfully."*
 
-### 6. Create your database
+### 7. Create your database
 
 In Laragon, click **Database** (opens phpMyAdmin) → **New** → name it `cafestock` → **Create**.
 
@@ -101,7 +115,7 @@ DB_PASSWORD=
 
 An empty password is normal on a default Laragon install.
 
-### 7. Build the tables and load the demo data
+### 8. Build the tables and load the demo data
 
 ```
 php artisan migrate --seed
@@ -114,7 +128,7 @@ Seeded 5 categories, 3 suppliers, 15 ingredients, 20 stock records.
 Demo login: demo@cafestock.test / cafestock123
 ```
 
-### 8. Run it
+### 9. Run it
 
 Click **Start All** in Laragon, then open the project in your browser at the address Laragon shows next to it — usually `http://cafestock.test`.
 
@@ -175,11 +189,14 @@ Read **[CONVENTIONS.md](CONVENTIONS.md)** before your first pull request — it 
 | --- | --- |
 | `Your requirements could not be resolved...` | You skipped step 2. Run `composer config policy.advisories.block false`, then `composer install` again |
 | `Could not open input file: artisan` | You are in the wrong folder. `cd C:\laragon\www\cafestock` |
-| `SQLSTATE[HY000] [1049] Unknown database 'cafestock'` | The database does not exist yet — do step 6 |
-| `No application encryption key has been specified` | Do step 5: `php artisan key:generate` |
+| `Vite manifest not found` | You skipped step 4. Run `npm install`, then `npm run build` |
+| Pages look plain, no colours | Same cause — the CSS was never built. Do step 4 |
+| `SQLSTATE[HY000] [1049] Unknown database 'cafestock'` | The database does not exist yet — do step 7 |
+| `No application encryption key has been specified` | Do step 6: `php artisan key:generate` |
 | Composer warns about 5 security advisories | Expected. Laravel 10 is end-of-life; the project is pinned to it deliberately |
 | `LF will be replaced by CRLF` warning | Harmless Windows line-ending notice. Ignore it |
-| `php -v` shows 8.1 or 8.2 | Wrong PHP version active | Laragon → Menu → PHP → Version → 8.3.x, then restart Laragon |
+| `php -v` shows 8.1 or 8.2 | Wrong PHP version — Laragon → Menu → PHP → Version → 8.3.x, then restart |
+| `'php' is not recognized` | You're in VS Code's terminal. Use Laragon's Terminal instead |
 
 ---
 
