@@ -1,8 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\StockRecordController;
-
+use App\Http\Controllers\CategoryController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -22,7 +21,7 @@ Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
-// Stock log: records can be viewed, created and saved, but never edited or deleted
+// --- Categories (Member 1) ---
 Route::middleware('auth')->group(function () {
-    Route::resource('stock', StockRecordController::class)->only(['index', 'create', 'store']);
+    Route::resource('categories', CategoryController::class)->except(['show']);
 });
