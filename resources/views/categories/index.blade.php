@@ -1,23 +1,21 @@
 @extends('layouts.app')
 
+@section('title', 'Categories')
+
 @section('content')
 <div class="container">
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0">Categories</h1>
-        <a href="{{ route('categories.create') }}" class="btn btn-primary">New category</a>
-    </div>
+    @include('partials.page-header', [
+        'title' => 'Categories',
+        'subtitle' => 'The groups ingredients are filed under',
+        'actionLabel' => 'New category',
+        'actionUrl' => route('categories.create'),
+    ])
 
-    @if (session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-
-    @if (session('error'))
-        <div class="alert alert-danger">{{ session('error') }}</div>
-    @endif
+    @include('partials.flash')
 
     <div class="card">
-        <div class="table-responsive">
+        <div class="table-scroll">
             <table class="table table-striped mb-0">
                 <thead>
                     <tr>
@@ -34,21 +32,23 @@
                             <td>{{ $category->description ?? '—' }}</td>
                             <td class="text-end">{{ $counts[$category->id] ?? 0 }}</td>
                             <td class="text-end">
-                                <a href="{{ route('categories.edit', $category) }}"
-                                   class="btn btn-sm btn-outline-secondary">Edit</a>
+                                <div class="row-actions">
+                                    <a href="{{ route('categories.edit', $category) }}"
+                                       class="btn btn-sm btn-outline-secondary">Edit</a>
 
-                                <form action="{{ route('categories.destroy', $category) }}"
-                                      method="POST" class="d-inline"
-                                      onsubmit="return confirm('Delete {{ $category->name }}?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button class="btn btn-sm btn-outline-danger">Delete</button>
-                                </form>
+                                    <form action="{{ route('categories.destroy', $category) }}"
+                                          method="POST"
+                                          onsubmit="return confirm('Delete {{ $category->name }}?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="text-center text-muted py-4">
+                            <td colspan="4" class="table-empty">
                                 No categories yet. Add the first one.
                             </td>
                         </tr>
