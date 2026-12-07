@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Supplier;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 class SupplierController extends Controller
@@ -65,6 +66,7 @@ class SupplierController extends Controller
         ], [
             'name.required' => 'Give the supplier a name.',
             'name.unique'   => 'Another supplier already uses that name.',
+            'name.max'      => 'That name is too long. Keep it under 255 characters.',
             'email.email'   => 'Enter a valid email address.',
         ]);
 
@@ -75,9 +77,20 @@ class SupplierController extends Controller
             ->with('success', 'Supplier "' . $supplier->name . '" updated.');
     }
 
-    // Delete a supplier
+    // Delete a supplier, but only if no ingredients still use it
     public function destroy(Supplier $supplier)
     {
+        $used = DB::table('ingredients')
+            ->where('supplier_id', $supplier->id)
+            ->count();
+
+        if ($used > 0) {
+            return redirect()
+                ->route('suppliers.index')
+                ->with('error', $supplier->name . ' still supplies ' . $used
+                    . ' ingredients. Reassign or delete them first.');
+        }
+
         $supplier->delete();
 
         return redirect()
