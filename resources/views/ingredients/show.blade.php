@@ -1,14 +1,22 @@
 @extends('layouts.app')
 
+@section('title', $ingredient->name)
+
 @section('content')
 <div class="container">
 
-    <h2 class="mb-3">{{ $ingredient->name }}</h2>
+    @include('partials.page-header', [
+        'title' => $ingredient->name,
+        'subtitle' => 'Ingredient details',
+        'actionLabel' => 'Edit',
+        'actionUrl' => route('ingredients.edit', $ingredient),
+        'actionClass' => 'btn btn-warning',
+        'secondaryLabel' => 'Back',
+        'secondaryUrl' => route('ingredients.index'),
+        'secondaryClass' => 'btn btn-secondary',
+    ])
 
-    @php
-        $badge = ['Expired' => 'bg-danger', 'Expiring soon' => 'bg-warning',
-                  'Low stock' => 'bg-primary', 'OK' => 'bg-success'];
-    @endphp
+    @include('partials.flash')
 
     <table class="table table-bordered">
         <tr>
@@ -42,13 +50,10 @@
         <tr>
             <th>Status</th>
             <td>
-                <span class="badge {{ $badge[$ingredient->status()] }}">{{ $ingredient->status() }}</span>
+                @include('partials.status-badge', ['status' => $ingredient->status()])
             </td>
         </tr>
     </table>
-
-    <a href="{{ route('ingredients.edit', $ingredient) }}" class="btn btn-warning">Edit</a>
-    <a href="{{ route('ingredients.index') }}" class="btn btn-secondary">Back</a>
 
     {{-- Space for Ammar: he will add the "Record stock" button here --}}
     <div class="mt-5"></div>

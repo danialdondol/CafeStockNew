@@ -1,22 +1,21 @@
 @extends('layouts.app')
 
+@section('title', 'Ingredients')
+
 @section('content')
 <div class="container">
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Ingredients</h2>
-        <a href="{{ route('ingredients.create') }}" class="btn btn-primary">Add Ingredient</a>
-    </div>
+    @include('partials.page-header', [
+        'title' => 'Ingredients',
+        'subtitle' => $ingredients->total() . ' ingredients in the pantry',
+        'actionLabel' => 'Add Ingredient',
+        'actionUrl' => route('ingredients.create'),
+    ])
 
-    @if(session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-    @if(session('error'))
-        <div class="alert alert-danger">{{ session('error') }}</div>
-    @endif
+    @include('partials.flash')
 
     {{-- Search and filters --}}
-    <form method="GET" action="{{ route('ingredients.index') }}" class="row g-2 mb-3">
+    <form method="GET" action="{{ route('ingredients.index') }}" class="row g-2 filter-bar">
         <div class="col-md-3">
             <input type="text" name="search" class="form-control"
                    placeholder="Search name" value="{{ request('search') }}">
@@ -59,11 +58,7 @@
     </form>
 
     {{-- Table --}}
-    @php
-        $badge = ['Expired' => 'bg-danger', 'Expiring soon' => 'bg-warning',
-                  'Low stock' => 'bg-primary', 'OK' => 'bg-success'];
-    @endphp
-
+    <div class="table-scroll">
     <table class="table table-bordered table-striped">
         <thead>
             <tr>
@@ -83,26 +78,29 @@
                     <td>{{ $ingredient->quantity }} {{ $ingredient->unit }}</td>
                     <td>{{ $ingredient->expiry_date }}</td>
                     <td>
-                        <span class="badge {{ $badge[$ingredient->status()] }}">
-                            {{ $ingredient->status() }}
-                        </span>
+                        @include('partials.status-badge', ['status' => $ingredient->status()])
                     </td>
                     <td>
-                        <a href="{{ route('ingredients.show', $ingredient) }}" class="btn btn-sm btn-info">View</a>
-                        <a href="{{ route('ingredients.edit', $ingredient) }}" class="btn btn-sm btn-warning">Edit</a>
-                        <form action="{{ route('ingredients.destroy', $ingredient) }}" method="POST" class="d-inline"
-                              onsubmit="return confirm('Delete this ingredient?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
-                        </form>
+                        <div class="row-actions">
+                            <a href="{{ route('ingredients.show', $ingredient) }}" class="btn btn-sm btn-info">View</a>
+                            <a href="{{ route('ingredients.edit', $ingredient) }}" class="btn btn-sm btn-warning">Edit</a>
+                            <form action="{{ route('ingredients.destroy', $ingredient) }}" method="POST"
+                                  onsubmit="return confirm('Delete this ingredient?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6" class="text-center">No ingredients found.</td>
+                    <td colspan="6" class="table-empty">No ingredients found.</td>
                 </tr>
             @endforelse
+        </tbody>
+    </table>
+    </div>
         </tbody>
     </table>
 
