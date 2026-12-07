@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\IngredientController;
+use App\Http\Controllers\ProfileController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -24,4 +26,21 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 // --- Categories (Member 1) ---
 Route::middleware('auth')->group(function () {
     Route::resource('categories', CategoryController::class)->except(['show']);
+});
+
+// --- Suppliers (Ammar) ---
+Route::middleware('auth')->group(function () {
+    Route::resource('suppliers', \App\Http\Controllers\SupplierController::class)->except(['show']);
+});
+
+// --- Ingredients (Member 3) ---
+Route::middleware('auth')->group(function () {
+    Route::resource('ingredients', IngredientController::class);
+});
+
+// --- Profile (Member 5) ---
+Route::middleware('auth')->group(function () {
+    Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 });
