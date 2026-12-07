@@ -25,3 +25,8 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 Route::middleware('auth')->group(function () {
     Route::resource('categories', CategoryController::class)->except(['show']);
 });
+
+// --- Suppliers (Ammar) ---
+Route::middleware('auth')->group(function () {
+    Route::resource('suppliers', \App\Http\Controllers\SupplierController::class)->except(['show']);
+});
