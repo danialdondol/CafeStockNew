@@ -101,8 +101,6 @@
         </tbody>
     </table>
     </div>
-        </tbody>
-    </table>
 
     {{ $ingredients->links() }}
 
