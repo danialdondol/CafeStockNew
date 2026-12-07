@@ -27,6 +27,12 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 Route::middleware('auth')->group(function () {
     Route::resource('categories', CategoryController::class)->except(['show']);
 });
+
+// --- Suppliers (Ammar) ---
+Route::middleware('auth')->group(function () {
+    Route::resource('suppliers', \App\Http\Controllers\SupplierController::class)->except(['show']);
+});
+
 // --- Ingredients (Member 3) ---
 Route::middleware('auth')->group(function () {
     Route::resource('ingredients', IngredientController::class);
@@ -38,4 +44,3 @@ Route::middleware('auth')->group(function () {
     Route::put('profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 });
-
