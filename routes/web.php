@@ -16,7 +16,9 @@ use App\Http\Controllers\ProfileController;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return auth()->check()
+        ? redirect()->route('home')
+        : redirect()->route('login');
 });
 
 Auth::routes();

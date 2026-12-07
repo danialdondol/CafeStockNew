@@ -7,76 +7,153 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Laravel') }}</title>
+    @php
+        $routeName = Route::currentRouteName() ?? 'home';
+        $fallbackTitle = $routeName === 'home' ? 'Dashboard' : ucfirst(explode('.', $routeName)[0]);
+    @endphp
+
+    <title>@yield('title', $fallbackTitle) — CaféStock</title>
     <link rel="icon" type="image/png" href="{{ asset('images/cafestock-favicon-64.png') }}">
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
+    <link href="https://fonts.bunny.net/css?family=playfair-display:400,500,600|nunito:400,600,700" rel="stylesheet">
 
     <!-- Scripts -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+    @stack('styles')
 </head>
-<body>
-    <div id="app">
-        <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
-            <div class="container">
-                <a class="navbar-brand d-inline-flex align-items-center" href="{{ url('/') }}">
-                    <img class="app-brand-mark" src="{{ asset('images/cafestock-mark.png') }}" alt="">
-                    {{ config('app.name', 'Laravel') }}
+<body class="app-body">
+    <div class="app-shell">
+        <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
+            <div class="offcanvas-header d-lg-none">
+                <a class="app-brand" href="{{ url('/') }}">
+                    <span class="app-brand__mark">
+                        <img src="{{ asset('images/cafestock-mark.png') }}" alt="">
+                    </span>
+                    <span class="app-brand__text">
+                        <span class="app-brand__name" id="appSidebarLabel">CaféStock</span>
+                    </span>
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Close navigation"></button>
+            </div>
 
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <!-- Left Side Of Navbar -->
-                    <ul class="navbar-nav me-auto">
+            <div class="offcanvas-body app-sidebar__body">
+                <a class="app-brand d-none d-lg-flex" href="{{ url('/') }}">
+                    <span class="app-brand__mark">
+                        <img src="{{ asset('images/cafestock-mark.png') }}" alt="">
+                    </span>
+                    <span class="app-brand__text">
+                        <span class="app-brand__name">CaféStock</span>
+                        <span class="app-brand__sub">Stock control</span>
+                    </span>
+                </a>
 
-                    </ul>
+                <nav class="app-nav" aria-label="Main navigation">
+                    @if (Route::has('home'))
+                        <a class="app-nav__link {{ request()->routeIs('home') ? 'active' : '' }}"
+                           href="{{ route('home') }}"
+                           @if (request()->routeIs('home')) aria-current="page" @endif>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                            </svg>
+                            <span>Dashboard</span>
+                        </a>
+                    @endif
 
-                    <!-- Right Side Of Navbar -->
-                    <ul class="navbar-nav ms-auto">
-                        <!-- Authentication Links -->
-                        @guest
-                            @if (Route::has('login'))
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('login') }}">{{ __('Login') }}</a>
-                                </li>
-                            @endif
+                    @if (Route::has('categories.index'))
+                        <a class="app-nav__link {{ request()->routeIs('categories.*') ? 'active' : '' }}"
+                           href="{{ route('categories.index') }}"
+                           @if (request()->routeIs('categories.*')) aria-current="page" @endif>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                                <circle cx="7" cy="7" r="1.5"/>
+                            </svg>
+                            <span>Categories</span>
+                        </a>
+                    @endif
 
-                            @if (Route::has('register'))
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('register') }}">{{ __('Register') }}</a>
-                                </li>
-                            @endif
-                        @else
-                            <li class="nav-item dropdown">
-                                <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                    {{ Auth::user()->name }}
-                                </a>
+                    @if (Route::has('ingredients.index'))
+                        <a class="app-nav__link {{ request()->routeIs('ingredients.*') ? 'active' : '' }}"
+                           href="{{ route('ingredients.index') }}"
+                           @if (request()->routeIs('ingredients.*')) aria-current="page" @endif>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M21 8l-9-5-9 5 9 5 9-5z"/>
+                                <path d="M3 8v8l9 5 9-5V8"/>
+                                <path d="M12 13v8"/>
+                            </svg>
+                            <span>Ingredients</span>
+                        </a>
+                    @endif
 
-                                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                                    <a class="dropdown-item" href="{{ route('logout') }}"
-                                       onclick="event.preventDefault();
-                                                     document.getElementById('logout-form').submit();">
-                                        {{ __('Logout') }}
-                                    </a>
+                    @if (Route::has('suppliers.index'))
+                        <a class="app-nav__link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}"
+                           href="{{ route('suppliers.index') }}"
+                           @if (request()->routeIs('suppliers.*')) aria-current="page" @endif>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M1 3h13v13H1z"/>
+                                <path d="M14 8h4l3 3v5h-7z"/>
+                                <circle cx="5.5" cy="18.5" r="1.5"/>
+                                <circle cx="18.5" cy="18.5" r="1.5"/>
+                            </svg>
+                            <span>Suppliers</span>
+                        </a>
+                    @endif
+                </nav>
 
-                                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                                        @csrf
-                                    </form>
-                                </div>
-                            </li>
-                        @endguest
-                    </ul>
+                <div class="app-sidebar__foot">
+                    <span>Good food. Good mood.</span>
                 </div>
             </div>
-        </nav>
+        </aside>
 
-        <main class="py-4">
-            @yield('content')
-        </main>
+        <div class="app-main">
+            <header class="app-topbar">
+                <button class="app-menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#appSidebar" aria-controls="appSidebar" aria-label="Open navigation">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                </button>
+
+                <span class="app-topbar__brand d-lg-none">CaféStock</span>
+                <span class="app-topbar__tag d-none d-lg-inline-flex">Demo data</span>
+
+                <div class="app-topbar__actions">
+                    <div class="dropdown">
+                        <button class="app-user dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="app-avatar">{{ strtoupper(substr(Auth::user()->name ?? 'U', 0, 1)) }}</span>
+                            <span class="app-user__name d-none d-sm-inline">{{ Auth::user()->name }}</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            @if (Route::has('profile.edit'))
+                                <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Profile</a></li>
+                            @endif
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item">Log out</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <main class="app-content">
+                @yield('content')
+            </main>
+
+            <footer class="app-footer">
+                <span>CaféStock · demo data</span>
+                <span>{{ Auth::user()->name }}</span>
+            </footer>
+        </div>
     </div>
+
+    @stack('scripts')
 </body>
 </html>
