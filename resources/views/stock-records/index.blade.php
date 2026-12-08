@@ -34,6 +34,7 @@
         <div class="col-md-4">
             <button class="btn btn-primary">Filter</button>
             <a href="{{ route('stock-records.index') }}" class="btn btn-link">Clear</a>
+            <a href="{{ route('stock-records.pdf', request()->only('ingredient_id', 'type')) }}" class="btn btn-outline-secondary">Export PDF</a>
         </div>
     </form>
 
