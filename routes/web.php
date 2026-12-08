@@ -46,3 +46,9 @@ Route::middleware('auth')->group(function () {
     Route::put('profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 });
+
+// --- Stock log (Ammar) ---
+Route::middleware('auth')->group(function () {
+    Route::resource('stock-records', \App\Http\Controllers\StockRecordController::class)
+        ->only(['index', 'create', 'store']);
+});
