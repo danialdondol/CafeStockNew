@@ -47,8 +47,7 @@ class IngredientController extends Controller
         return view('ingredients.index', compact('ingredients', 'categories', 'suppliers'));
     }
 
-    // The other 6 methods go below this line (next steps)
-        // Show an empty form
+    // Show an empty form
     public function create()
     {
         $categories = Category::orderBy('name')->get();
@@ -90,9 +89,8 @@ class IngredientController extends Controller
         return view('ingredients.show', compact('ingredient'));
     }
 
-    // The other 3 methods go below this line (next step)
 
-        // Show a filled form
+    // Show a filled form
     public function edit(Ingredient $ingredient)
     {
         $categories = Category::orderBy('name')->get();
