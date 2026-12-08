@@ -29,7 +29,7 @@
         </tr>
         <tr>
             <th>Supplier</th>
-            <td>{{ DB::table('suppliers')->where('id', $ingredient->supplier_id)->value('name') ?? '-' }}</td>
+            <td>{{ $ingredient->supplier->name ?? '-' }}</td>
         </tr>
         <tr>
             <th>Unit</th>
