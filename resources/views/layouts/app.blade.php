@@ -102,6 +102,48 @@
                             <span>Suppliers</span>
                         </a>
                     @endif
+
+                    @if (Route::has('stock-records.index'))
+                        <a class="app-nav__link {{ request()->routeIs('stock-records.*') ? 'active' : '' }}"
+                           href="{{ route('stock-records.index') }}"
+                           @if (request()->routeIs('stock-records.*')) aria-current="page" @endif>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 7h13"/>
+                                <path d="M14 4l3 3-3 3"/>
+                                <path d="M20 17H7"/>
+                                <path d="M10 14l-3 3 3 3"/>
+                            </svg>
+                            <span>Stock log</span>
+                        </a>
+                    @endif
+
+                    @if (Route::has('purchase-orders.index'))
+                        <a class="app-nav__link {{ request()->routeIs('purchase-orders.*') ? 'active' : '' }}"
+                           href="{{ route('purchase-orders.index') }}"
+                           @if (request()->routeIs('purchase-orders.*')) aria-current="page" @endif>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M9 4h6v3H9z"/>
+                                <path d="M7 7h10v13H7z"/>
+                                <path d="M10 11h4"/>
+                                <path d="M10 15h4"/>
+                            </svg>
+                            <span>Purchase orders</span>
+                        </a>
+                    @endif
+
+                    @if (Route::has('reports.index'))
+                        <a class="app-nav__link {{ request()->routeIs('reports.*') ? 'active' : '' }}"
+                           href="{{ route('reports.index') }}"
+                           @if (request()->routeIs('reports.*')) aria-current="page" @endif>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 19v-8"/>
+                                <path d="M10 19V5"/>
+                                <path d="M16 19v-5"/>
+                                <path d="M3 19h18"/>
+                            </svg>
+                            <span>Reports</span>
+                        </a>
+                    @endif
                 </nav>
 
                 <div class="app-sidebar__foot">
