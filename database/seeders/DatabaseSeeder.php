@@ -44,10 +44,18 @@ class DatabaseSeeder extends Seeder
         // 3. Categories
         // ------------------------------------------------------------------
         $categoryIds = [];
-        foreach (['Dairy', 'Coffee', 'Bakery', 'Produce', 'Dry Goods'] as $name) {
+        $categories = [
+            'Dairy' => 'Milk, cream, butter and cheese',
+            'Coffee' => 'Beans, ground coffee and cocoa',
+            'Bakery' => 'Bread, flour and pastries',
+            'Produce' => 'Fresh fruit and vegetables',
+            'Dry Goods' => 'Long-life pantry stock',
+        ];
+
+        foreach ($categories as $name => $description) {
             $categoryIds[$name] = DB::table('categories')->insertGetId([
                 'name' => $name,
-                'description' => null,
+                'description' => $description,
                 'created_at' => $now,
                 'updated_at' => $now,
             ]);

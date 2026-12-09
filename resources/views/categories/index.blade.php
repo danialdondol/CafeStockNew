@@ -30,7 +30,12 @@
                         <tr>
                             <td>{{ $category->name }}</td>
                             <td>{{ $category->description ?? '—' }}</td>
-                            <td class="text-end">{{ $counts[$category->id] ?? 0 }}</td>
+                            <td class="text-end">
+                                <a href="{{ route('ingredients.index', ['category_id' => $category->id]) }}"
+                                   class="text-decoration-none">
+                                    {{ $counts[$category->id] ?? 0 }}
+                                </a>
+                            </td>
                             <td class="text-end">
                                 <div class="row-actions">
                                     <a href="{{ route('categories.edit', $category) }}"
