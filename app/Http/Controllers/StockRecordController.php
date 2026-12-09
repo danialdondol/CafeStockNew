@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Ingredient;
 use App\Models\StockRecord;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -99,5 +100,26 @@ class StockRecordController extends Controller
         return redirect()
             ->route('stock-records.index')
             ->with('success', 'Stock record saved and the quantity updated.');
+    }
+
+    // Download the stock history as a PDF, using the same filters as the index screen
+    public function exportPdf(Request $request)
+    {
+        $query = StockRecord::with(['ingredient', 'user'])
+            ->orderByDesc('recorded_at')
+            ->orderByDesc('id');
+
+        if ($request->filled('ingredient_id')) {
+            $query->where('ingredient_id', $request->ingredient_id);
+        }
+
+        if ($request->filled('type')) {
+            $query->where('type', $request->type);
+        }
+
+        $records = $query->get();
+        $pdf = Pdf::loadView('stock-records.pdf', compact('records'));
+
+        return $pdf->download('cafestock-stock-log.pdf');
     }
 }
