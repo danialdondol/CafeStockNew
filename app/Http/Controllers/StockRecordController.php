@@ -14,19 +14,12 @@ class StockRecordController extends Controller
     // Show the stock history, newest first, with filters by ingredient and type
     public function index(Request $request)
     {
-        $query = StockRecord::with(['ingredient', 'user'])
+        $records = StockRecord::with(['ingredient', 'user'])
+            ->filter(array_filter($request->only(['ingredient_id', 'type'])))
             ->orderByDesc('recorded_at')
-            ->orderByDesc('id');
-
-        if ($request->filled('ingredient_id')) {
-            $query->where('ingredient_id', $request->ingredient_id);
-        }
-
-        if ($request->filled('type')) {
-            $query->where('type', $request->type);
-        }
-
-        $records = $query->paginate(20)->withQueryString();
+            ->orderByDesc('id')
+            ->paginate(20)
+            ->withQueryString();
         $ingredients = Ingredient::orderBy('name')->get();
 
         return view('stock-records.index', compact('records', 'ingredients'));
@@ -50,14 +43,17 @@ class StockRecordController extends Controller
             'amount'        => ['required', 'numeric', 'min:0.01'],
             'reason'        => [
                 'required',
-                Rule::in(['delivery_received', 'used_in_kitchen', 'wasted_or_expired']),
-                // The reason must agree with the type
+                // The reason must agree with the type, using the same map the model exposes
                 function ($attribute, $value, $fail) use ($request) {
-                    if ($request->type === 'In' && $value !== 'delivery_received') {
-                        $fail('Stock coming in can only be "Delivery received". Change the reason, or switch the type to Out.');
+                    if (! isset(StockRecord::REASONS[$request->type])) {
+                        $fail('Choose whether the stock is going In or Out first.');
+                        return;
                     }
-                    if ($request->type === 'Out' && $value === 'delivery_received') {
-                        $fail('Stock going out must be "Used in kitchen" or "Wasted or expired". Pick one of those, or switch the type to In.');
+
+                    if (! in_array($value, StockRecord::REASONS[$request->type], true)) {
+                        $fail($request->type === 'In'
+                            ? 'Stock coming in can only be "Delivery received". Change the reason, or switch the type to Out.'
+                            : 'Stock going out must be "Used in kitchen" or "Wasted or expired". Pick one of those, or switch the type to In.');
                     }
                 },
             ],
