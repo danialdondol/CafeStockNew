@@ -15,6 +15,12 @@ class Ingredient extends Model
         return $this->belongsTo(Category::class);
     }
 
+    // The supplier this ingredient comes from
+    public function supplier()
+    {
+        return $this->belongsTo(Supplier::class);
+    }
+
     // Work out the status from the expiry date and the stock level
     public function status()
     {

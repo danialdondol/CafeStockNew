@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\IngredientController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReportController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -16,7 +17,9 @@ use App\Http\Controllers\ProfileController;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return auth()->check()
+        ? redirect()->route('home')
+        : redirect()->route('login');
 });
 
 Auth::routes();
@@ -43,4 +46,20 @@ Route::middleware('auth')->group(function () {
     Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+});
+
+// --- Stock log (Ammar) ---
+Route::middleware('auth')->group(function () {
+    Route::get('stock-records/export/pdf', [\App\Http\Controllers\StockRecordController::class, 'exportPdf'])
+        ->name('stock-records.pdf');
+
+    Route::resource('stock-records', \App\Http\Controllers\StockRecordController::class)
+        ->only(['index', 'create', 'store']);
+});
+
+// --- Reports (Member 3) ---
+Route::middleware('auth')->group(function () {
+    Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('reports/low-stock', [ReportController::class, 'lowStock'])->name('reports.low-stock');
+    Route::get('reports/expiring', [ReportController::class, 'expiring'])->name('reports.expiring');
 });

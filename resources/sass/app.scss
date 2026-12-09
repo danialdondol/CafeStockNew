@@ -295,3 +295,677 @@ $ks-error: #B5442C;
     height: 34px;
     margin-right: 8px;
 }
+
+// ------------------------------------------------------------------
+// App shell
+// ------------------------------------------------------------------
+$ks-cream: #F7F1E3;
+$ks-danger: #9A3E12;
+
+body.app-body {
+    background: $ks-cream;
+    color: $ks-ink;
+    font-family: 'Nunito', sans-serif;
+}
+
+a {
+    color: $ks-green;
+}
+
+a:hover {
+    color: $ks-green-dark;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: $ks-ink;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -.01em;
+}
+
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.app-sidebar {
+    --bs-offcanvas-width: 280px;
+    flex-shrink: 0;
+    background: $ks-green;
+    color: #fff;
+}
+
+@media (min-width: 992px) {
+    .app-sidebar {
+        position: sticky;
+        top: 0;
+        width: 260px;
+        min-height: 100vh;
+        background-color: $ks-green !important;
+    }
+}
+
+.app-sidebar .offcanvas-body {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 16px;
+}
+
+@media (min-width: 992px) {
+    .app-sidebar .offcanvas-body {
+        min-height: 100vh;
+    }
+}
+
+.app-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 4px 8px 0;
+    color: #fff;
+    text-decoration: none;
+}
+
+.app-brand:hover {
+    color: #fff;
+}
+
+.app-brand__mark {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: $ks-vanilla;
+    place-items: center;
+}
+
+.app-brand__mark img {
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.app-brand__text {
+    display: flex;
+    flex-direction: column;
+}
+
+.app-brand__name {
+    color: #fff;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+}
+
+.app-brand__sub {
+    margin-top: 4px;
+    color: rgba(255, 255, 255, .45);
+    font-size: .6rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.app-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: 30px;
+}
+
+.app-nav__link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: .62rem .8rem;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, .66);
+    font-size: .9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.app-nav__link svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.app-nav__link:hover {
+    background: rgba(255, 255, 255, .07);
+    color: #fff;
+}
+
+.app-nav__link.active {
+    background: $ks-vanilla;
+    color: $ks-green;
+    font-weight: 600;
+}
+
+.app-sidebar__foot {
+    margin-top: auto;
+    padding: 16px 10px 4px;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    color: rgba(255, 255, 255, .4);
+    font-size: .68rem;
+}
+
+.app-main {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.app-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 24px;
+    border-bottom: 1px solid $ks-line;
+    background: $ks-paper;
+}
+
+.app-menu-toggle {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    border: 1px solid $ks-line;
+    border-radius: 8px;
+    background: $ks-paper;
+    color: $ks-green;
+    place-items: center;
+}
+
+.app-menu-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
+.app-topbar__brand {
+    color: $ks-green;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.app-topbar__tag {
+    align-items: center;
+    padding: .28rem .6rem;
+    border: 1px solid #E9DFC7;
+    border-radius: 999px;
+    background: $ks-vanilla;
+    color: $ks-bistre;
+    font-size: .64rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.app-topbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.app-user {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: .3rem .65rem .3rem .35rem;
+    border: 1px solid $ks-line;
+    border-radius: 999px;
+    background: $ks-paper;
+    color: $ks-ink;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.app-user:hover {
+    border-color: #CFC6B1;
+}
+
+.app-avatar {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: $ks-vanilla;
+    color: $ks-green;
+    font-size: .78rem;
+    font-weight: 700;
+    place-items: center;
+}
+
+.dropdown-menu {
+    padding: .35rem;
+    border-color: $ks-line;
+    border-radius: 10px;
+    box-shadow: 0 16px 36px -18px rgba(38, 66, 42, .35);
+}
+
+.dropdown-item {
+    padding: .45rem .7rem;
+    border-radius: 6px;
+    font-size: .85rem;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background: #FBF7EC;
+    color: $ks-ink;
+}
+
+.app-content {
+    flex: 1 1 auto;
+    padding: 26px 28px;
+}
+
+.app-content > .container {
+    width: 100%;
+    max-width: none;
+    padding-right: 0;
+    padding-left: 0;
+}
+
+.app-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 13px 24px;
+    border-top: 1px solid $ks-line;
+    background: $ks-paper;
+    color: $ks-muted;
+    font-size: .72rem;
+}
+
+.app-lead {
+    color: $ks-muted;
+    font-size: .9rem;
+}
+
+// ------------------------------------------------------------------
+// Dashboard
+// ------------------------------------------------------------------
+.dash-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    height: 100%;
+    padding: 20px;
+    border: 1px solid $ks-line;
+    border-radius: 14px;
+    background: $ks-paper;
+    box-shadow: 0 1px 2px rgba(38, 66, 42, .04);
+}
+
+.stat-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.stat-label {
+    color: $ks-muted;
+    font-size: .66rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.stat-icon {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    place-items: center;
+}
+
+.stat-icon svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.stat-icon--green {
+    background: #E7EDE4;
+    color: $ks-green;
+}
+
+.stat-icon--red {
+    background: #F7E1DC;
+    color: #8C2F22;
+}
+
+.stat-icon--vanilla {
+    background: $ks-vanilla;
+    color: #7A5410;
+}
+
+.stat-icon--flame {
+    background: #FBE3D3;
+    color: $ks-danger;
+}
+
+.stat-number {
+    margin-top: 10px;
+    color: $ks-ink;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2.45rem;
+    font-weight: 500;
+    letter-spacing: -.03em;
+    line-height: 1;
+}
+
+.stat-foot {
+    margin-top: 10px;
+    color: $ks-muted;
+    font-size: .76rem;
+}
+
+.panel {
+    overflow: hidden;
+    border: 1px solid $ks-line;
+    border-radius: 14px;
+    background: $ks-paper;
+    box-shadow: 0 1px 2px rgba(38, 66, 42, .04);
+}
+
+.panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px;
+    border-bottom: 1px solid $ks-line;
+}
+
+.panel-title {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.panel-sub {
+    margin: 3px 0 0;
+    color: $ks-muted;
+    font-size: .76rem;
+}
+
+// ------------------------------------------------------------------
+// Bootstrap overrides for the existing team pages
+// ------------------------------------------------------------------
+.card {
+    overflow: hidden;
+    border: 1px solid $ks-line;
+    border-radius: 12px;
+    background: $ks-paper;
+    box-shadow: 0 1px 2px rgba(38, 66, 42, .04);
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+.card-header {
+    border-bottom: 1px solid $ks-line;
+    background: transparent;
+    font-weight: 600;
+}
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #{$ks-ink};
+    --bs-table-striped-bg: #FBF7EC;
+    --bs-table-striped-color: #{$ks-ink};
+    --bs-table-border-color: #{$ks-line};
+    margin-bottom: 0;
+    background: $ks-paper;
+}
+
+.table > :not(caption) > * > * {
+    padding: .78rem .95rem;
+    border-bottom-color: $ks-line;
+}
+
+.table thead th {
+    border-bottom: 1px solid $ks-line;
+    background: #FBF7EC;
+    color: $ks-muted;
+    font-size: .66rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.table-bordered {
+    border-color: $ks-line;
+}
+
+.form-label {
+    margin-bottom: .4rem;
+    color: $ks-muted;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.form-control,
+.form-select {
+    border: 1px solid $ks-line;
+    border-radius: 8px;
+    background-color: $ks-paper;
+    color: $ks-ink;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: $ks-green;
+    box-shadow: 0 0 0 3px rgba(38, 66, 42, .12);
+}
+
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #{$ks-green};
+    --bs-btn-border-color: #{$ks-green};
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #{$ks-green-dark};
+    --bs-btn-hover-border-color: #{$ks-green-dark};
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #{$ks-green-dark};
+    --bs-btn-active-border-color: #{$ks-green-dark};
+}
+
+.btn-secondary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #{$ks-bistre};
+    --bs-btn-border-color: #{$ks-bistre};
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #4A2C22;
+    --bs-btn-hover-border-color: #4A2C22;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #4A2C22;
+    --bs-btn-active-border-color: #4A2C22;
+}
+
+.btn-info {
+    --bs-btn-color: #{$ks-ink};
+    --bs-btn-bg: #{$ks-blue};
+    --bs-btn-border-color: #{$ks-blue};
+    --bs-btn-hover-color: #{$ks-ink};
+    --bs-btn-hover-bg: #BFD9F5;
+    --bs-btn-hover-border-color: #BFD9F5;
+    --bs-btn-active-color: #{$ks-ink};
+    --bs-btn-active-bg: #BFD9F5;
+    --bs-btn-active-border-color: #BFD9F5;
+}
+
+.btn-warning {
+    --bs-btn-color: #{$ks-bistre};
+    --bs-btn-bg: #{$ks-vanilla};
+    --bs-btn-border-color: #{$ks-vanilla};
+    --bs-btn-hover-color: #{$ks-bistre};
+    --bs-btn-hover-bg: #FFE39B;
+    --bs-btn-hover-border-color: #FFE39B;
+    --bs-btn-active-color: #{$ks-bistre};
+    --bs-btn-active-bg: #FFE39B;
+    --bs-btn-active-border-color: #FFE39B;
+}
+
+.btn-danger {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #{$ks-error};
+    --bs-btn-border-color: #{$ks-error};
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #8C2F22;
+    --bs-btn-hover-border-color: #8C2F22;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #8C2F22;
+    --bs-btn-active-border-color: #8C2F22;
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: #{$ks-muted};
+    --bs-btn-border-color: #{$ks-line};
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #{$ks-muted};
+    --bs-btn-hover-border-color: #{$ks-muted};
+}
+
+.btn-outline-danger {
+    --bs-btn-color: #{$ks-error};
+    --bs-btn-border-color: #E3C3B2;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #{$ks-error};
+    --bs-btn-hover-border-color: #{$ks-error};
+}
+
+.btn-sm {
+    padding: .35rem .7rem;
+    font-size: .78rem;
+}
+
+.badge {
+    padding: .38em .62em;
+    border-radius: 6px;
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+
+.bg-danger {
+    background-color: #F7E1DC !important;
+    color: #8C2F22 !important;
+}
+
+.bg-warning {
+    background-color: #{$ks-vanilla} !important;
+    color: #7A5410 !important;
+}
+
+.bg-primary {
+    background-color: #FBE3D3 !important;
+    color: #{$ks-danger} !important;
+}
+
+.bg-success {
+    background-color: #E9F0E2 !important;
+    color: #2F5A3A !important;
+}
+
+.alert-success {
+    border-color: #CBD8C1;
+    background: #E9F0E2;
+    color: #2F5A3A;
+}
+
+.alert-danger {
+    border-color: #E7C7B8;
+    background: #F7E1DC;
+    color: #8C2F22;
+}
+
+.pagination {
+    --bs-pagination-color: #{$ks-green};
+    --bs-pagination-border-color: #{$ks-line};
+    --bs-pagination-hover-color: #{$ks-green};
+    --bs-pagination-hover-bg: #FBF7EC;
+    --bs-pagination-hover-border-color: #{$ks-line};
+    --bs-pagination-active-bg: #{$ks-green};
+    --bs-pagination-active-border-color: #{$ks-green};
+    --bs-pagination-focus-box-shadow: 0 0 0 3px rgba(38, 66, 42, .12);
+    font-size: .82rem;
+}
+
+.page-link {
+    padding: .4rem .7rem;
+}
+
+@media (max-width: 991.98px) {
+    .app-content {
+        padding: 18px;
+    }
+
+    .app-topbar {
+        padding: 11px 18px;
+    }
+
+    .app-footer {
+        padding: 12px 18px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .app-content {
+        padding: 16px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+
+    .dash-head {
+        align-items: flex-start;
+    }
+}
+
+@import 'components';

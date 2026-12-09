@@ -5,11 +5,12 @@
 @section('content')
 <div class="container">
 
-    <h1 class="h3 mb-3">My Profile</h1>
+    @include('partials.page-header', [
+        'title' => 'My Profile',
+        'subtitle' => 'Your name, email address and password',
+    ])
 
-    @if (session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
+    @include('partials.flash')
 
     <div class="row">
 
@@ -43,7 +44,9 @@
                             @enderror
                         </div>
 
-                        <button class="btn btn-primary">Save details</button>
+                        <div class="form-actions">
+                            <button class="btn btn-primary">Save details</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -86,7 +89,9 @@
                                    class="form-control" required autocomplete="new-password">
                         </div>
 
-                        <button class="btn btn-primary">Change password</button>
+                        <div class="form-actions">
+                            <button class="btn btn-primary">Change password</button>
+                        </div>
                     </form>
                 </div>
             </div>
