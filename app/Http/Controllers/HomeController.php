@@ -35,7 +35,9 @@ class HomeController extends Controller
             ->whereDate('expiry_date', '<=', $weekAhead)
             ->count();
 
-        $lowStock = Ingredient::whereColumn('quantity', '<=', 'low_stock_level')->count();
+        $lowStock = Ingredient::whereDate('expiry_date', '>', $weekAhead)
+            ->whereColumn('quantity', '<=', 'low_stock_level')
+            ->count();
 
         $soonestExpiring = Ingredient::with('category')
             ->orderBy('expiry_date')
