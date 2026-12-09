@@ -5,6 +5,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\IngredientController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\PurchaseOrderController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -62,4 +63,27 @@ Route::middleware('auth')->group(function () {
     Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
     Route::get('reports/low-stock', [ReportController::class, 'lowStock'])->name('reports.low-stock');
     Route::get('reports/expiring', [ReportController::class, 'expiring'])->name('reports.expiring');
+});
+
+Route::middleware('auth')->group(function () {
+
+    // Extra routes first
+    Route::post('purchase-orders/generate', [PurchaseOrderController::class, 'generate'])
+        ->name('purchase-orders.generate');
+
+    Route::post('purchase-orders/{purchase_order}/approve', [PurchaseOrderController::class, 'approve'])
+        ->name('purchase-orders.approve');
+
+    Route::get('purchase-orders/{purchase_order}/receive', [PurchaseOrderController::class, 'receiveForm'])
+        ->name('purchase-orders.receive.form');
+
+    Route::post('purchase-orders/{purchase_order}/receive', [PurchaseOrderController::class, 'receive'])
+        ->name('purchase-orders.receive');
+
+    Route::get('purchase-orders/{purchase_order}/pdf', [PurchaseOrderController::class, 'pdf'])
+        ->name('purchase-orders.pdf');
+
+    // Standard routes (no create, no store)
+    Route::resource('purchase-orders', PurchaseOrderController::class)
+        ->except(['create', 'store']);
 });
