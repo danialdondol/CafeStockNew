@@ -55,7 +55,12 @@
         </tr>
     </table>
 
-    {{-- Space for Ammar: he will add the "Record stock" button here --}}
+        {{-- Record stock button: only shows when the stock records route exists --}}
+    @if (Route::has('stock-records.create'))
+        <a href="{{ route('stock-records.create', ['ingredient_id' => $ingredient->id]) }}"
+           class="btn btn-primary">Record stock</a>
+    @endif
+
     <div class="mt-5"></div>
 
 </div>
