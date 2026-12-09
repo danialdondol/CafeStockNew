@@ -4,11 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Ingredient;
 use App\Models\StockRecord;
+use App\Services\StockService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\ValidationException;
 
 class StockRecordController extends Controller
 {
@@ -42,8 +41,8 @@ class StockRecordController extends Controller
         return view('stock-records.create', compact('ingredients', 'selected'));
     }
 
-    // Check the form, then save the record and update the quantity in one transaction
-    public function store(Request $request)
+    // Check the form, then let StockService save the record and update the quantity
+    public function store(Request $request, StockService $stockService)
     {
         $data = $request->validate([
             'ingredient_id' => ['required', 'exists:ingredients,id'],
@@ -74,28 +73,7 @@ class StockRecordController extends Controller
             'recorded_at.before_or_equal' => 'The date and time cannot be in the future. Pick now or earlier.',
         ]);
 
-        // Lock the ingredient row so two people cannot change the same quantity at once
-        DB::transaction(function () use ($data) {
-            $ingredient = Ingredient::where('id', $data['ingredient_id'])
-                ->lockForUpdate()
-                ->first();
-
-            if ($data['type'] === 'Out' && $data['amount'] > $ingredient->quantity) {
-                throw ValidationException::withMessages([
-                    'amount' => 'You only have ' . $ingredient->quantity . ' '
-                        . $ingredient->unit . ' of ' . $ingredient->name
-                        . ' left. Enter that amount or less.',
-                ]);
-            }
-
-            $data['user_id'] = auth()->id();
-            StockRecord::create($data);
-
-            $ingredient->quantity += $data['type'] === 'In'
-                ? $data['amount']
-                : -$data['amount'];
-            $ingredient->save();
-        });
+        $stockService->record($data, auth()->id());
 
         return redirect()
             ->route('stock-records.index')
