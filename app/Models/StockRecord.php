@@ -12,7 +12,7 @@ class StockRecord extends Model
         'Out' => ['used_in_kitchen', 'wasted_or_expired'],
     ];
 
-    protected $fillable = ['ingredient_id', 'user_id', 'type', 'amount', 'reason', 'recorded_at'];
+    protected $fillable = ['ingredient_id', 'user_id', 'type', 'amount', 'reason', 'recorded_at', 'purchase_order_id'];
 
     // recorded_at is stored as a timestamp, so treat it as a date in PHP
     protected $casts = [
