@@ -15,7 +15,7 @@ class StockService
      *
      * $data needs: ingredient_id, type (In|Out), amount, reason, recorded_at
      */
-    public function record(array $data, ?int $userId = null): StockRecord
+    public function record(array $data, int $userId): StockRecord
     {
         return DB::transaction(function () use ($data, $userId) {
             // Lock the ingredient row so two people cannot change the same quantity at once
