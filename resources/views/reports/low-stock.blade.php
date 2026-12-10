@@ -5,7 +5,17 @@
 
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h2>Low Stock Report</h2>
-        <a href="{{ route('reports.index') }}" class="btn btn-secondary">Back</a>
+
+        <div class="d-flex gap-2">
+            @if (Route::has('purchase-orders.generate'))
+                <form method="POST" action="{{ route('purchase-orders.generate') }}">
+                    @csrf
+                    <button class="btn btn-primary">Generate purchase orders</button>
+                </form>
+            @endif
+
+            <a href="{{ route('reports.index') }}" class="btn btn-secondary">Back</a>
+        </div>
     </div>
 
     {{-- Category filter --}}
