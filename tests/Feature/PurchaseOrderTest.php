@@ -136,11 +136,11 @@ class PurchaseOrderTest extends TestCase
         $this->assertSame(0, PurchaseOrder::count());
     }
 
-    // An already expired item is replaced at exactly its low stock level
+    // An already expired item at its low stock level is replaced at exactly that level
     public function test_expired_item_is_ordered_at_its_low_stock_level(): void
     {
         $ingredient = $this->makeIngredient([
-            'quantity'        => 40,
+            'quantity'        => 5,
             'low_stock_level' => 5,
             'expiry_date'     => now()->subDay()->toDateString(),
         ]);
@@ -150,6 +150,22 @@ class PurchaseOrderTest extends TestCase
         $this->assertCount(1, $created);
         $this->assertEquals(5, (float) $created->first()->items()->first()->quantity_ordered);
         $this->assertSame($ingredient->id, $created->first()->items()->first()->ingredient_id);
+    }
+
+    // An expired item with plenty left is not re-ordered: the date stays in the past,
+    // so ordering it again would repeat the same order every morning
+    public function test_expired_item_above_its_low_stock_level_is_not_included(): void
+    {
+        $this->makeIngredient([
+            'quantity'        => 40,
+            'low_stock_level' => 5,
+            'expiry_date'     => now()->subDay()->toDateString(),
+        ]);
+
+        $created = $this->service->generateDrafts();
+
+        $this->assertCount(0, $created);
+        $this->assertSame(0, PurchaseOrder::count());
     }
 
     // Whole units stay whole: 4.4 pcs becomes 5 pcs, not 4.4
