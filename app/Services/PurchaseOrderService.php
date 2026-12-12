@@ -37,14 +37,17 @@ class PurchaseOrderService
             $q->whereIn('status', ['Draft', 'Approved']);
         })->pluck('ingredient_id');
 
-        // Expired items, or low stock items that do not expire within 7 days
+        // Expired and low items, or low stock items that do not expire within 7 days
         $needing = Ingredient::whereNotIn('id', $alreadyOrdered)
             ->where(function ($q) use ($today, $weekAhead) {
-                $q->whereDate('expiry_date', '<', $today)
-                  ->orWhere(function ($q2) use ($weekAhead) {
-                      $q2->whereDate('expiry_date', '>', $weekAhead)
-                         ->whereColumn('quantity', '<=', 'low_stock_level');
-                  });
+                $q->where(function ($q2) use ($today) {
+                    $q2->whereDate('expiry_date', '<', $today)
+                       ->whereColumn('quantity', '<=', 'low_stock_level');
+                })
+                ->orWhere(function ($q2) use ($weekAhead) {
+                    $q2->whereDate('expiry_date', '>', $weekAhead)
+                       ->whereColumn('quantity', '<=', 'low_stock_level');
+                });
             })
             ->get();
 
@@ -108,17 +111,23 @@ class PurchaseOrderService
     // Move a Draft order to Approved and save who approved it
     public function approve(PurchaseOrder $po, int $userId): PurchaseOrder
     {
-        if (! $po->statusIs('Draft')) {
-            throw new \RuntimeException('Only a Draft order can be approved.');
-        }
+        return DB::transaction(function () use ($po, $userId) {
+            // Re-read the order behind a row lock, so two clicks cannot both approve it
+            $locked = PurchaseOrder::whereKey($po->id)->lockForUpdate()->firstOrFail();
 
-        $po->update([
-            'status'      => 'Approved',
-            'approved_by' => $userId,
-            'approved_at' => now(),
-        ]);
+            // Check the status again, now that nobody else can change it
+            if (! $locked->statusIs('Draft')) {
+                throw new \RuntimeException('Only a Draft order can be approved.');
+            }
 
-        return $po;
+            $locked->update([
+                'status'      => 'Approved',
+                'approved_by' => $userId,
+                'approved_at' => now(),
+            ]);
+
+            return $locked;
+        });
     }
 
         // Save what actually arrived and raise the stock, all or nothing

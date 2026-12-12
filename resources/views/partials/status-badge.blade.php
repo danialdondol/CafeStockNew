@@ -13,8 +13,8 @@
         'Low stock' => 'bg-primary',
         'OK' => 'bg-success',
         'Draft' => 'bg-secondary',
-'Approved' => 'bg-primary',
-'Received' => 'bg-success',
+        'Approved' => 'bg-primary',
+        'Received' => 'bg-success',
     ];
 
     $status = $status ?? 'Unknown';
