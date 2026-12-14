@@ -10,13 +10,6 @@
 1.
 2.
 
-## AI assistance used
-
-<!-- Member 5 tallies these to check the team stays near 60/40. Be specific. -->
-
-- [ ] No AI used
-- [ ] AI used — for:
-
 ## Checklist
 
 - [ ] One task only — small enough to review in about 15 minutes
