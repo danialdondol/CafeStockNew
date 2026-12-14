@@ -3,9 +3,22 @@
 @section('content')
 <div class="container">
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Low Stock Report</h2>
-        <a href="{{ route('reports.index') }}" class="btn btn-secondary">Back</a>
+    <div class="page-head">
+        <div class="page-head__text">
+            <h1 class="page-head__title">Low stock report</h1>
+            <p class="page-head__sub">{{ $ingredients->count() }} items at or below their low stock level</p>
+        </div>
+
+        <div class="page-head__actions">
+            <a href="{{ route('reports.index') }}" class="btn btn-outline-secondary">Back</a>
+
+            @if (Route::has('purchase-orders.generate'))
+                <form method="POST" action="{{ route('purchase-orders.generate') }}">
+                    @csrf
+                    <button class="btn btn-primary">Generate purchase orders</button>
+                </form>
+            @endif
+        </div>
     </div>
 
     {{-- Category filter --}}
@@ -26,8 +39,7 @@
         </div>
     </form>
 
- 
-
+    <div class="table-scroll">
     <table class="table table-bordered table-striped">
         <thead>
             <tr>
@@ -53,11 +65,12 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6" class="text-center">No low stock items found.</td>
+                    <td colspan="6" class="table-empty">No low stock items found.</td>
                 </tr>
             @endforelse
         </tbody>
     </table>
+    </div>
 
 </div>
 @endsection

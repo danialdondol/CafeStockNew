@@ -12,7 +12,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
+        // Create Draft purchase orders for anything running low, every morning
+        $schedule->command('po:generate-drafts')->dailyAt('07:00');
     }
 
     /**

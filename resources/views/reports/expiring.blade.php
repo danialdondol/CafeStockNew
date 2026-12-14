@@ -3,10 +3,12 @@
 @section('content')
 <div class="container">
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Expiring Report</h2>
-        <a href="{{ route('reports.index') }}" class="btn btn-secondary">Back</a>
-    </div>
+    @include('partials.page-header', [
+        'title'          => 'Expiring report',
+        'subtitle'       => 'Items that expire within the chosen number of days',
+        'secondaryLabel' => 'Back',
+        'secondaryUrl'   => route('reports.index'),
+    ])
 
     {{-- Choose how many days ahead --}}
     <form method="GET" action="{{ route('reports.expiring') }}" class="row g-2 mb-3">
@@ -24,8 +26,7 @@
         </div>
     </form>
 
-
-
+    <div class="table-scroll">
     <table class="table table-bordered table-striped">
         <thead>
             <tr>
@@ -49,11 +50,12 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5" class="text-center">Nothing expires in the next {{ $days }} days.</td>
+                    <td colspan="5" class="table-empty">Nothing expires in the next {{ $days }} days.</td>
                 </tr>
             @endforelse
         </tbody>
     </table>
+    </div>
 
 </div>
 @endsection

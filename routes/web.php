@@ -2,9 +2,13 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IngredientController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PurchaseOrderController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\StockRecordController;
+use App\Http\Controllers\SupplierController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -24,7 +28,7 @@ Route::get('/', function () {
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 // --- Categories (Member 1) ---
 Route::middleware('auth')->group(function () {
@@ -33,7 +37,7 @@ Route::middleware('auth')->group(function () {
 
 // --- Suppliers (Ammar) ---
 Route::middleware('auth')->group(function () {
-    Route::resource('suppliers', \App\Http\Controllers\SupplierController::class)->except(['show']);
+    Route::resource('suppliers', SupplierController::class)->except(['show']);
 });
 
 // --- Ingredients (Member 3) ---
@@ -50,10 +54,10 @@ Route::middleware('auth')->group(function () {
 
 // --- Stock log (Ammar) ---
 Route::middleware('auth')->group(function () {
-    Route::get('stock-records/export/pdf', [\App\Http\Controllers\StockRecordController::class, 'exportPdf'])
+    Route::get('stock-records/export/pdf', [StockRecordController::class, 'exportPdf'])
         ->name('stock-records.pdf');
 
-    Route::resource('stock-records', \App\Http\Controllers\StockRecordController::class)
+    Route::resource('stock-records', StockRecordController::class)
         ->only(['index', 'create', 'store']);
 });
 
@@ -62,4 +66,27 @@ Route::middleware('auth')->group(function () {
     Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
     Route::get('reports/low-stock', [ReportController::class, 'lowStock'])->name('reports.low-stock');
     Route::get('reports/expiring', [ReportController::class, 'expiring'])->name('reports.expiring');
+});
+
+Route::middleware('auth')->group(function () {
+
+    // Extra routes first
+    Route::post('purchase-orders/generate', [PurchaseOrderController::class, 'generate'])
+        ->name('purchase-orders.generate');
+
+    Route::post('purchase-orders/{purchase_order}/approve', [PurchaseOrderController::class, 'approve'])
+        ->name('purchase-orders.approve');
+
+    Route::get('purchase-orders/{purchase_order}/receive', [PurchaseOrderController::class, 'receiveForm'])
+        ->name('purchase-orders.receive.form');
+
+    Route::post('purchase-orders/{purchase_order}/receive', [PurchaseOrderController::class, 'receive'])
+        ->name('purchase-orders.receive');
+
+    Route::get('purchase-orders/{purchase_order}/pdf', [PurchaseOrderController::class, 'pdf'])
+        ->name('purchase-orders.pdf');
+
+    // Standard routes (no create, no store)
+    Route::resource('purchase-orders', PurchaseOrderController::class)
+        ->except(['create', 'store']);
 });
