@@ -27,6 +27,7 @@
     <div class="alert alert-info">
         Type what actually arrived. The quantities default to what you ordered —
         lower them if the delivery was short, or set a line to <strong>0</strong> if it didn't arrive.
+        Enter at least one quantity above 0, and no more than what was ordered.
         Saving adds the received amounts to stock.
     </div>
 
@@ -52,6 +53,7 @@
                         <input type="number"
                                step="any"
                                min="0"
+                               max="{{ (float) $item->quantity_ordered }}"
                                class="form-control"
                                name="received[{{ $item->id }}]"
                                value="{{ old('received.' . $item->id, (float) $item->quantity_ordered) }}">

@@ -2,10 +2,13 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IngredientController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\ReportController;
 use App\Http\Controllers\PurchaseOrderController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\StockRecordController;
+use App\Http\Controllers\SupplierController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -25,7 +28,7 @@ Route::get('/', function () {
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 // --- Categories (Member 1) ---
 Route::middleware('auth')->group(function () {
@@ -34,7 +37,7 @@ Route::middleware('auth')->group(function () {
 
 // --- Suppliers (Ammar) ---
 Route::middleware('auth')->group(function () {
-    Route::resource('suppliers', \App\Http\Controllers\SupplierController::class)->except(['show']);
+    Route::resource('suppliers', SupplierController::class)->except(['show']);
 });
 
 // --- Ingredients (Member 3) ---
@@ -51,10 +54,10 @@ Route::middleware('auth')->group(function () {
 
 // --- Stock log (Ammar) ---
 Route::middleware('auth')->group(function () {
-    Route::get('stock-records/export/pdf', [\App\Http\Controllers\StockRecordController::class, 'exportPdf'])
+    Route::get('stock-records/export/pdf', [StockRecordController::class, 'exportPdf'])
         ->name('stock-records.pdf');
 
-    Route::resource('stock-records', \App\Http\Controllers\StockRecordController::class)
+    Route::resource('stock-records', StockRecordController::class)
         ->only(['index', 'create', 'store']);
 });
 

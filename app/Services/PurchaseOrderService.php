@@ -18,7 +18,7 @@ class PurchaseOrderService
             return $this->createDrafts($userId);
         } catch (QueryException $e) {
             // Two people generating at once can make the same PO number: try once more
-            if ((string) $e->getCode() !== '23000') {
+            if ((string) $e->getCode() !== '23000' || ! str_contains($e->getMessage(), 'po_number')) {
                 throw $e;
             }
 
@@ -102,7 +102,7 @@ class PurchaseOrderService
             ->orderByDesc('po_number')
             ->value('po_number');
 
-        $next = $last ? ((int) substr($last, -3)) + 1 : 1;
+        $next = $last ? ((int) substr($last, strlen($prefix))) + 1 : 1;
 
         return $prefix . str_pad($next, 3, '0', STR_PAD_LEFT);
     }

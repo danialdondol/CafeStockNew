@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class ReportController extends Controller
 {
-        // Show the three counts, each one links to a report
+    // Show the three counts, each one links to a report
     public function index()
     {
         $today     = now()->toDateString();
@@ -23,7 +23,6 @@ class ReportController extends Controller
         return view('reports.index', compact('expired', 'expiringSoon', 'lowStock'));
     }
 
-    // List items at or below the low stock level, biggest shortfall first
     // List items at or below the low stock level, biggest shortfall first
     public function lowStock(Request $request)
     {

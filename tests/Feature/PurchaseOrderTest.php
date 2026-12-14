@@ -353,4 +353,36 @@ class PurchaseOrderTest extends TestCase
         $this->assertNull($po->received_at);
         $this->assertNull(PurchaseOrderItem::find($items[0]->id)->quantity_received);
     }
+
+    // Receiving nothing at all must not close the order
+    public function test_receive_form_rejects_an_all_zero_delivery(): void
+    {
+        $milk = $this->makeIngredient(['name' => 'Milk', 'quantity' => 2]);
+        $po   = $this->approvedOrder([$milk]);
+        $item = $po->items()->first();
+
+        $response = $this->actingAs($this->user)->post(route('purchase-orders.receive', $po), [
+            'received' => [$item->id => 0],
+        ]);
+
+        $response->assertSessionHasErrors('received');
+        $this->assertSame('Approved', $po->fresh()->status);
+        $this->assertSame(0, StockRecord::count());
+    }
+
+    // Receiving more than was ordered must be refused
+    public function test_receive_form_rejects_more_than_was_ordered(): void
+    {
+        $milk = $this->makeIngredient(['name' => 'Milk', 'quantity' => 2]);
+        $po   = $this->approvedOrder([$milk], 10);
+        $item = $po->items()->first();
+
+        $response = $this->actingAs($this->user)->post(route('purchase-orders.receive', $po), [
+            'received' => [$item->id => 11],
+        ]);
+
+        $response->assertSessionHasErrors('received.' . $item->id);
+        $this->assertSame('Approved', $po->fresh()->status);
+        $this->assertSame(0, StockRecord::count());
+    }
 }

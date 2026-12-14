@@ -8,6 +8,7 @@ use App\Services\PurchaseOrderService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class PurchaseOrderController extends Controller
 {
@@ -147,6 +148,11 @@ class PurchaseOrderController extends Controller
     // Save what arrived and add it to the stock
     public function receive(Request $request, PurchaseOrder $purchaseOrder)
     {
+        if (! $purchaseOrder->statusIs('Approved')) {
+            return redirect()->route('purchase-orders.show', $purchaseOrder)
+                ->with('error', 'Only an Approved order can be received.');
+        }
+
         $data = $request->validate([
             'received'   => 'required|array',
             'received.*' => 'required|numeric|min:0',
@@ -156,8 +162,25 @@ class PurchaseOrderController extends Controller
             'received.*.min'      => 'Received quantity cannot be below 0.',
         ]);
 
+        $purchaseOrder->load('items');
+        $received = array_map('floatval', $data['received']);
+
+        if (array_sum($received) <= 0) {
+            throw ValidationException::withMessages([
+                'received' => 'Enter a received quantity greater than 0 for at least one item.',
+            ]);
+        }
+
+        foreach ($purchaseOrder->items as $item) {
+            if (($received[$item->id] ?? 0) > (float) $item->quantity_ordered) {
+                throw ValidationException::withMessages([
+                    'received.' . $item->id => 'Received quantity cannot be more than the ' . (float) $item->quantity_ordered . ' ordered.',
+                ]);
+            }
+        }
+
         try {
-            $this->service->receive($purchaseOrder, $data['received'], auth()->id());
+            $this->service->receive($purchaseOrder, $received, auth()->id());
         } catch (\RuntimeException $e) {
             return redirect()->route('purchase-orders.show', $purchaseOrder)
                 ->with('error', $e->getMessage());
