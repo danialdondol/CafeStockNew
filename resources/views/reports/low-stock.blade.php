@@ -15,7 +15,7 @@
             @if (Route::has('purchase-orders.generate'))
                 <form method="POST" action="{{ route('purchase-orders.generate') }}">
                     @csrf
-                    <button class="btn btn-primary">Generate purchase orders</button>
+                    <button class="btn btn-primary">Generate draft orders</button>
                 </form>
             @endif
         </div>
