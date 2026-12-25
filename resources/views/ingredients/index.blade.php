@@ -53,7 +53,7 @@
             </select>
         </div>
         <div class="col-md-2">
-            <button type="submit" class="btn btn-secondary w-100">Filter</button>
+            <button type="submit" class="btn btn-primary w-100">Filter</button>
         </div>
     </form>
 
@@ -82,13 +82,13 @@
                     </td>
                     <td>
                         <div class="row-actions">
-                            <a href="{{ route('ingredients.show', $ingredient) }}" class="btn btn-sm btn-info">View</a>
-                            <a href="{{ route('ingredients.edit', $ingredient) }}" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="{{ route('ingredients.show', $ingredient) }}" class="btn btn-sm btn-outline-secondary">View</a>
+                            <a href="{{ route('ingredients.edit', $ingredient) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
                             <form action="{{ route('ingredients.destroy', $ingredient) }}" method="POST"
                                   onsubmit="return confirm('Delete this ingredient?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
                             </form>
                         </div>
                     </td>
