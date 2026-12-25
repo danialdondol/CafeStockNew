@@ -50,13 +50,13 @@ Point your web server at the `public` folder (with Laragon the project is served
 php artisan serve
 ```
 
-## Demo login
+## Default login
 
 | Email | Password |
 |---|---|
-| `demo@cafestock.test` | `cafestock123` |
+| `admin@cafestock.test` | `cafestock123` |
 
-The seeder uses dates relative to the day you run it, so ingredient statuses change over time. Run `php artisan migrate:fresh --seed` to reset the demo data.
+The seeder uses dates relative to the day you run it, so ingredient statuses change over time. Run `php artisan migrate:fresh --seed` to reset the sample data.
 
 ## Scheduled task
 
