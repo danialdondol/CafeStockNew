@@ -74,6 +74,4 @@
     <p class="auth-switch">
         Already have an account? <a href="{{ route('login') }}">Sign in</a>
     </p>
-
-    <p class="auth-legal">By signing up, you agree to the demo terms. All data is fake.</p>
 @endsection

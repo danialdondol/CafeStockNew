@@ -161,7 +161,6 @@
                 </button>
 
                 <span class="app-topbar__brand d-lg-none">CaféStock</span>
-                <span class="app-topbar__tag d-none d-lg-inline-flex">Demo data</span>
 
                 <div class="app-topbar__actions">
                     <div class="dropdown">
@@ -190,7 +189,7 @@
             </main>
 
             <footer class="app-footer">
-                <span>CaféStock · demo data</span>
+                <span>CaféStock</span>
                 <span>{{ Auth::user()->name }}</span>
             </footer>
         </div>

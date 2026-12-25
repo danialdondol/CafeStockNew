@@ -1,15 +1,16 @@
 @extends('layouts.app')
 
 @section('content')
-    @include('partials.page-header', ['title' => 'Purchase Orders'])
+    @include('partials.page-header', [
+        'title'      => 'Purchase Orders',
+        'subtitle'   => 'Draft orders created from low stock items',
+        'formAction' => route('purchase-orders.generate'),
+        'formLabel'  => 'Generate draft orders',
+    ])
+
     @include('partials.flash')
 
-    <form method="POST" action="{{ route('purchase-orders.generate') }}" class="mb-3">
-        @csrf
-        <button class="btn btn-primary">Generate drafts</button>
-    </form>
-
-    <form method="GET" class="row g-2 mb-3">
+    <form method="GET" action="{{ route('purchase-orders.index') }}" class="row g-2 mb-3">
         <div class="col-auto">
             <select name="status" class="form-select">
                 <option value="">All statuses</option>
@@ -29,29 +30,41 @@
             </select>
         </div>
         <div class="col-auto">
-            <button class="btn btn-outline-secondary">Filter</button>
+            <button type="submit" class="btn btn-primary">Filter</button>
+            <a href="{{ route('purchase-orders.index') }}" class="btn btn-link">Clear</a>
         </div>
     </form>
 
-    <table class="table">
-        <thead>
-            <tr><th>PO #</th><th>Supplier</th><th>Items</th><th>Date</th><th>Status</th><th></th></tr>
-        </thead>
-        <tbody>
-        @forelse ($orders as $order)
-            <tr>
-                <td>{{ $order->po_number }}</td>
-                <td>{{ $order->supplier->name }}</td>
-                <td>{{ $order->items_count }}</td>
-                <td>{{ $order->created_at->format('d M Y') }}</td>
-                <td>@include('partials.status-badge', ['status' => $order->status])</td>
-                <td><a href="{{ route('purchase-orders.show', $order) }}">View</a></td>
-            </tr>
-        @empty
-            <tr><td colspan="6" class="text-center text-muted">No purchase orders.</td></tr>
-        @endforelse
-        </tbody>
-    </table>
+    <div class="card">
+        <div class="table-scroll">
+            <table class="table table-striped mb-0">
+                <thead>
+                    <tr><th>PO #</th><th>Supplier</th><th>Items</th><th>Date</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody>
+                @forelse ($orders as $order)
+                    <tr>
+                        <td>{{ $order->po_number }}</td>
+                        <td>{{ $order->supplier->name }}</td>
+                        <td>{{ $order->items_count }}</td>
+                        <td>{{ $order->created_at->format('d M Y') }}</td>
+                        <td>@include('partials.status-badge', ['status' => $order->status])</td>
+                        <td>
+                            <div class="row-actions">
+                                <a href="{{ route('purchase-orders.show', $order) }}" class="btn btn-sm btn-outline-secondary">View</a>
+                                <a href="{{ route('purchase-orders.pdf', $order) }}" class="btn btn-sm btn-outline-dark">PDF</a>
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr><td colspan="6" class="table-empty">No purchase orders.</td></tr>
+                @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-    {{ $orders->links() }}
+    <div class="mt-3">
+        {{ $orders->links() }}
+    </div>
 @endsection

@@ -1,5 +1,5 @@
 {{--
-    Page title, with an optional subtitle and up to two action buttons.
+    Page title, with an optional subtitle and optional action buttons.
 
     Usage:
         @include('partials.page-header', [
@@ -10,6 +10,9 @@
             'secondaryLabel' => 'Back',
             'secondaryUrl'   => route('ingredients.index'),
         ])
+
+    For a button that submits a POST form, pass 'formAction' and 'formLabel'
+    ('formClass' is optional).
 
     Only 'title' is required. The primary action is rendered last, so it sits
     on the right on a wide screen and underneath on a phone.
@@ -24,6 +27,10 @@
     $secondaryLabel = $secondaryLabel ?? null;
     $secondaryUrl = $secondaryUrl ?? null;
     $secondaryClass = $secondaryClass ?? 'btn btn-outline-secondary';
+
+    $formAction = $formAction ?? null;
+    $formLabel = $formLabel ?? null;
+    $formClass = $formClass ?? 'btn btn-primary';
 @endphp
 <div class="page-head">
     <div class="page-head__text">
@@ -34,7 +41,7 @@
         @endif
     </div>
 
-    @if ($actionLabel || $secondaryLabel)
+    @if ($actionLabel || $secondaryLabel || $formAction)
         <div class="page-head__actions">
             @if ($secondaryLabel && $secondaryUrl)
                 <a href="{{ $secondaryUrl }}" class="{{ $secondaryClass }}">{{ $secondaryLabel }}</a>
@@ -42,6 +49,13 @@
 
             @if ($actionLabel && $actionUrl)
                 <a href="{{ $actionUrl }}" class="{{ $actionClass }}">{{ $actionLabel }}</a>
+            @endif
+
+            @if ($formAction && $formLabel)
+                <form method="POST" action="{{ $formAction }}" class="m-0">
+                    @csrf
+                    <button type="submit" class="{{ $formClass }}">{{ $formLabel }}</button>
+                </form>
             @endif
         </div>
     @endif

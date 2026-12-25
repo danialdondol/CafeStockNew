@@ -10,7 +10,6 @@
         'subtitle' => $order->supplier->name ?? 'No supplier',
         'secondaryLabel' => 'Back to order',
         'secondaryUrl'   => route('purchase-orders.show', $order),
-        'secondaryClass' => 'btn btn-secondary',
     ])
 
     @if ($errors->any())
@@ -28,36 +27,38 @@
         @csrf
         @method('PUT')
 
-        <table class="table table-bordered align-middle">
-            <thead>
-                <tr>
-                    <th>Ingredient</th>
-                    <th>Unit</th>
-                    <th style="width: 180px">Quantity ordered</th>
-                </tr>
-            </thead>
-            <tbody>
-            @forelse ($order->items as $item)
-                <tr>
-                    <td>{{ $item->ingredient->name ?? '-' }}</td>
-                    <td>{{ $item->ingredient->unit ?? '-' }}</td>
-                    <td>
-                        <input type="number"
-                               step="any"
-                               min="0.01"
-                               class="form-control"
-                               name="quantities[{{ $item->id }}]"
-                               value="{{ old('quantities.' . $item->id, (float) $item->quantity_ordered) }}">
-                        @error('quantities.' . $item->id)
-                            <div class="text-danger small">{{ $message }}</div>
-                        @enderror
-                    </td>
-                </tr>
-            @empty
-                <tr><td colspan="3" class="text-center text-muted">No items on this order.</td></tr>
-            @endforelse
-            </tbody>
-        </table>
+        <div class="table-scroll mb-3">
+            <table class="table table-bordered align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Ingredient</th>
+                        <th>Unit</th>
+                        <th style="width: 180px">Quantity ordered</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @forelse ($order->items as $item)
+                    <tr>
+                        <td>{{ $item->ingredient->name ?? '-' }}</td>
+                        <td>{{ $item->ingredient->unit ?? '-' }}</td>
+                        <td>
+                            <input type="number"
+                                   step="any"
+                                   min="0.01"
+                                   class="form-control"
+                                   name="quantities[{{ $item->id }}]"
+                                   value="{{ old('quantities.' . $item->id, (float) $item->quantity_ordered) }}">
+                            @error('quantities.' . $item->id)
+                                <div class="text-danger small">{{ $message }}</div>
+                            @enderror
+                        </td>
+                    </tr>
+                @empty
+                    <tr><td colspan="3" class="table-empty">No items on this order.</td></tr>
+                @endforelse
+                </tbody>
+            </table>
+        </div>
 
         <div class="mb-3">
             <label class="form-label">Notes for the supplier</label>
@@ -69,7 +70,7 @@
         </div>
 
         <button class="btn btn-primary">Save changes</button>
-        <a href="{{ route('purchase-orders.show', $order) }}" class="btn btn-secondary">Cancel</a>
+        <a href="{{ route('purchase-orders.show', $order) }}" class="btn btn-outline-secondary">Cancel</a>
 
     </form>
 

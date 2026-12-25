@@ -64,6 +64,4 @@
             New here? <a href="{{ route('register') }}">Create an account</a>
         </p>
     @endif
-
-    <p class="auth-legal">By continuing, you agree to the demo terms. All data is fake.</p>
 @endsection

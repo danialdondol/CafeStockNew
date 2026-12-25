@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Hash;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Fill the database with fake demo data.
+     * Fill the database with sample data.
      *
      * Everyone on the team runs this same seeder, so everyone sees the same
      * records and bugs are easy to reproduce. No real names or businesses.
@@ -18,10 +18,12 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // ------------------------------------------------------------------
-        // 1. Clear old demo data.
+        // 1. Clear old data.
         //    Children first: a table must go before the table it points at.
         // ------------------------------------------------------------------
         DB::table('stock_records')->delete();
+        DB::table('purchase_order_items')->delete();
+        DB::table('purchase_orders')->delete();
         DB::table('ingredients')->delete();
         DB::table('suppliers')->delete();
         DB::table('categories')->delete();
@@ -30,11 +32,11 @@ class DatabaseSeeder extends Seeder
         $now = Carbon::now();
 
         // ------------------------------------------------------------------
-        // 2. Demo user. This is the account used during the presentation.
+        // 2. Admin user. This is the account used during the presentation.
         // ------------------------------------------------------------------
         $userId = DB::table('users')->insertGetId([
-            'name' => 'Demo Admin',
-            'email' => 'demo@cafestock.test',
+            'name' => 'Admin',
+            'email' => 'admin@cafestock.test',
             'password' => Hash::make('cafestock123'),
             'created_at' => $now,
             'updated_at' => $now,
@@ -180,6 +182,6 @@ class DatabaseSeeder extends Seeder
             .count($supplierIds).' suppliers, '
             .count($ingredientIds).' ingredients, '
             .count($rows).' stock records.');
-        $this->command->info('Demo login: demo@cafestock.test / cafestock123');
+        $this->command->info('Admin login: admin@cafestock.test / cafestock123');
     }
 }
