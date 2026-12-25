@@ -3,12 +3,22 @@
 @section('content')
 <div class="container">
 
-    @include('partials.page-header', [
-        'title'       => 'Stock log',
-        'subtitle'    => 'Every stock movement, newest first',
-        'actionLabel' => 'Record stock',
-        'actionUrl'   => route('stock-records.create'),
-    ])
+    <div class="page-head">
+        <div class="page-head__text">
+            <h1 class="page-head__title">Stock log</h1>
+            <p class="page-head__sub">Every stock movement, newest first</p>
+        </div>
+
+        <div class="page-head__actions">
+            <a href="{{ route('stock-records.pdf', request()->only('ingredient_id', 'type')) }}" class="btn btn-outline-dark">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="me-1">
+                    <path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/>
+                </svg>
+                Export PDF
+            </a>
+            <a href="{{ route('stock-records.create') }}" class="btn btn-primary">Record stock</a>
+        </div>
+    </div>
 
     @include('partials.flash')
 
@@ -34,12 +44,11 @@
         <div class="col-md-4">
             <button class="btn btn-primary">Filter</button>
             <a href="{{ route('stock-records.index') }}" class="btn btn-link">Clear</a>
-            <a href="{{ route('stock-records.pdf', request()->only('ingredient_id', 'type')) }}" class="btn btn-outline-secondary">Export PDF</a>
         </div>
     </form>
 
     <div class="card">
-        <div class="table-responsive">
+        <div class="table-scroll">
             <table class="table table-striped mb-0">
                 <thead>
                     <tr>
@@ -70,7 +79,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center text-muted py-4">No stock records yet. Record the first one.</td>
+                            <td colspan="6" class="table-empty">No stock records yet. Record the first one.</td>
                         </tr>
                     @endforelse
                 </tbody>
