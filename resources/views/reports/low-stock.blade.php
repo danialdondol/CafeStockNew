@@ -12,12 +12,9 @@
         <div class="page-head__actions">
             <a href="{{ route('reports.index') }}" class="btn btn-outline-secondary">Back</a>
 
-            @if (Route::has('purchase-orders.generate'))
-                <form method="POST" action="{{ route('purchase-orders.generate') }}">
-                    @csrf
-                    <button class="btn btn-primary">Generate draft orders</button>
-                </form>
-            @endif
+            <a href="{{ route('purchase-orders.index') }}" class="btn btn-primary">
+                Purchase orders &rarr;
+            </a>
         </div>
     </div>
 
@@ -35,7 +32,7 @@
             </select>
         </div>
         <div class="col-md-2">
-            <button type="submit" class="btn btn-secondary w-100">Filter</button>
+            <button type="submit" class="btn btn-primary w-100">Filter</button>
         </div>
     </form>
 
