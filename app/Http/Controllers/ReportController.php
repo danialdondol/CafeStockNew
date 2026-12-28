@@ -5,10 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Ingredient;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class ReportController extends Controller
 {
-    // One page: summary cards for each status, then a filtered table
+    // One page: summary cards for each status, then a filtered, paginated table
     public function index(Request $request)
     {
         $days = (int) $request->input('days', 7);
@@ -43,6 +44,20 @@ class ReportController extends Controller
         }
 
         $categories = Category::orderBy('name')->get();
+
+        // Paginate the filtered list, keeping any active filters on the page links
+        $page = LengthAwarePaginator::resolveCurrentPage();
+
+        $ingredients = new LengthAwarePaginator(
+            $ingredients->values()->forPage($page, 10)->values(),
+            $ingredients->count(),
+            10,
+            $page,
+            [
+                'path'  => LengthAwarePaginator::resolveCurrentPath(),
+                'query' => $request->query(),
+            ]
+        );
 
         return view('reports.index', compact('counts', 'ingredients', 'categories', 'days'));
     }

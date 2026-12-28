@@ -102,5 +102,8 @@
         </table>
     </div>
 
+        {{ $ingredients->links() }}
+        
+
 </div>
 @endsection

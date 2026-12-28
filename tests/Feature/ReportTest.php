@@ -125,4 +125,28 @@ class ReportTest extends TestCase
             ->get(route('reports.expiring'))
             ->assertRedirect(route('reports.index', ['status' => 'Expiring soon', 'days' => 7]));
     }
+
+        // The table is paginated, and active filters stay on the page links
+    public function test_results_are_paginated_and_filters_survive_paging(): void
+    {
+        // 12 more expired items, so the filtered list runs past one page
+        for ($i = 1; $i <= 12; $i++) {
+            $this->makeIngredient('Expired ' . $i, $this->dairy, now()->subDay()->toDateString(), 5, 3);
+        }
+
+        $pageOne = $this->actingAs($this->user)
+            ->get(route('reports.index', ['status' => 'Expired']));
+
+        $pageOne->assertViewHas('ingredients', function ($paginator) {
+            return $paginator->count() === 10
+                && $paginator->total() === 13
+                && $paginator->lastPage() === 2;
+        });
+        $pageOne->assertSee('status=Expired', false);
+
+        $pageTwo = $this->actingAs($this->user)
+            ->get(route('reports.index', ['status' => 'Expired', 'page' => 2]));
+
+        $pageTwo->assertViewHas('ingredients', fn ($paginator) => $paginator->count() === 3);
+    }
 }
