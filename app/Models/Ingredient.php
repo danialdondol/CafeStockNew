@@ -21,13 +21,14 @@ class Ingredient extends Model
         return $this->belongsTo(Supplier::class);
     }
 
-    // Work out the status from the expiry date and the stock level
-    public function status()
+          // Work out the status from the expiry date and the stock level.
+    // $days = how far ahead "Expiring soon" looks (7 by default)
+    public function status(int $days = 7)
     {
         if ($this->expiry_date < now()->toDateString()) {
             return 'Expired';
         }
-        if ($this->expiry_date <= now()->addDays(7)->toDateString()) {
+        if ($this->expiry_date <= now()->addDays($days)->toDateString()) {
             return 'Expiring soon';
         }
         if ($this->quantity <= $this->low_stock_level) {

@@ -62,12 +62,16 @@ Route::middleware('auth')->group(function () {
 });
 
 // --- Reports (Member 3) ---
+// --- Reports ---
 Route::middleware('auth')->group(function () {
     Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
-    Route::get('reports/low-stock', [ReportController::class, 'lowStock'])->name('reports.low-stock');
-    Route::get('reports/expiring', [ReportController::class, 'expiring'])->name('reports.expiring');
-});
 
+    // Old report URLs now land on the combined page
+    Route::get('reports/low-stock', fn () => redirect()->route('reports.index', ['status' => 'Low stock']))
+        ->name('reports.low-stock');
+    Route::get('reports/expiring', fn () => redirect()->route('reports.index', ['status' => 'Expiring soon', 'days' => 7]))
+        ->name('reports.expiring');
+});
 Route::middleware('auth')->group(function () {
 
     // Extra routes first
