@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Ingredient;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Carbon;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class IngredientController extends Controller
@@ -23,6 +24,15 @@ class IngredientController extends Controller
         }
         if ($request->supplier_id) {
             $query->where('supplier_id', $request->supplier_id);
+        }
+
+        if ($request->filled('month') && preg_match('/^\d{4}-\d{2}$/', $request->month)) {
+            // month comes as YYYY-MM; filter the whole calendar month
+            $start = Carbon::createFromFormat('Y-m-d', $request->month . '-01')->startOfMonth();
+            $query->whereBetween('expiry_date', [
+                $start->toDateString(),
+                $start->copy()->endOfMonth()->toDateString(),
+            ]);
         }
 
         if ($request->status) {
