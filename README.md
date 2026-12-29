@@ -10,7 +10,7 @@ CaféStock is a café kitchen inventory web application built with Laravel 10, P
 - **Suppliers** — add, edit, delete (protected while ingredients still use the supplier)
 - **Ingredients** — full CRUD with search, category and status filters, and a computed status badge (Expired, Expiring soon, Low stock, OK)
 - **Stock log** — record stock In/Out through a transactional `StockService`, filter by ingredient or type, export to PDF
-- **Reports** — low stock and expiring items, with category/day filters
+- **Reports** — status summary cards and one filtered table (status, category, days)
 - **Purchase orders** — generate Draft orders from low stock items (grouped by supplier), edit drafts, approve, receive deliveries into stock, download PDF; a scheduled command creates drafts daily at 07:00
 - **Profile** — update name, email and password
 
