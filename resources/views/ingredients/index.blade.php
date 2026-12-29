@@ -16,7 +16,7 @@
 
     {{-- Search and filters --}}
     <form method="GET" action="{{ route('ingredients.index') }}" class="row g-2 filter-bar">
-        <div class="col-md-3">
+        <div class="col-md-2">
             <input type="text" name="search" class="form-control"
                    placeholder="Search name" value="{{ request('search') }}">
         </div>
@@ -42,7 +42,7 @@
                 @endforeach
             </select>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-2">
             <select name="status" class="form-select">
                 <option value="">All statuses</option>
                 @foreach(['Expired', 'Expiring soon', 'Low stock', 'OK'] as $s)
@@ -53,7 +53,12 @@
             </select>
         </div>
         <div class="col-md-2">
-            <button type="submit" class="btn btn-primary w-100">Filter</button>
+            <input type="month" name="month" class="form-control"
+                   value="{{ request('month') }}" title="Expiry month (YYYY-MM)" aria-label="Expiry month (YYYY-MM)">
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-fill">Filter</button>
+            <a href="{{ route('ingredients.index') }}" class="btn btn-outline-secondary">Clear</a>
         </div>
     </form>
 
