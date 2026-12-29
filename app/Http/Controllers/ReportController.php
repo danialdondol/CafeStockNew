@@ -12,12 +12,13 @@ class ReportController extends Controller
     // One page: summary cards for each status, then a filtered, paginated table
     public function index(Request $request)
     {
-        $days = (int) $request->input('days', 7);
+        // Optional expiry window filter (days) - separate from the status rule
+        $days = (int) $request->input('days');
         if (! in_array($days, [7, 14, 30], true)) {
-            $days = 7;
+            $days = null;
         }
 
-        $all = Ingredient::with('category')->get();
+        $all = Ingredient::with('category')->orderBy('name')->get();
 
         // Count every ingredient once, using the same status rule as the badges
         $counts = [
@@ -28,7 +29,7 @@ class ReportController extends Controller
         ];
 
         foreach ($all as $ingredient) {
-            $counts[$ingredient->status($days)]++;
+            $counts[$ingredient->status()]++;
         }
 
         $ingredients = $all;
@@ -39,7 +40,14 @@ class ReportController extends Controller
 
         if ($request->filled('status')) {
             $ingredients = $ingredients->filter(
-                fn ($ingredient) => $ingredient->status($days) === $request->status
+                fn ($ingredient) => $ingredient->status() === $request->status
+            );
+        }
+
+        if ($days !== null) {
+            $cutoff = now()->addDays($days)->toDateString();
+            $ingredients = $ingredients->filter(
+                fn ($ingredient) => $ingredient->expiry_date <= $cutoff
             );
         }
 

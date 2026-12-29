@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\HomeController;
@@ -61,17 +62,31 @@ Route::middleware('auth')->group(function () {
         ->only(['index', 'create', 'store']);
 });
 
-// --- Reports (Member 3) ---
 // --- Reports ---
 Route::middleware('auth')->group(function () {
     Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
 
     // Old report URLs now land on the combined page
-    Route::get('reports/low-stock', fn () => redirect()->route('reports.index', ['status' => 'Low stock']))
-        ->name('reports.low-stock');
-    Route::get('reports/expiring', fn () => redirect()->route('reports.index', ['status' => 'Expiring soon', 'days' => 7]))
-        ->name('reports.expiring');
+    Route::get('reports/low-stock', function (Request $request) {
+        return redirect()->route('reports.index', array_filter([
+            'status'      => 'Low stock',
+            'category_id' => $request->query('category_id'),
+        ]));
+    })->name('reports.low-stock');
+
+    Route::get('reports/expiring', function (Request $request) {
+        $days = (int) $request->query('days');
+        if (! in_array($days, [7, 14, 30], true)) {
+            $days = 7;
+        }
+
+        return redirect()->route('reports.index', [
+            'status' => 'Expiring soon',
+            'days'   => $days,
+        ]);
+    })->name('reports.expiring');
 });
+
 Route::middleware('auth')->group(function () {
 
     // Extra routes first

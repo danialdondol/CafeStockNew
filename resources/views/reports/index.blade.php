@@ -7,12 +7,12 @@
 
     @include('partials.page-header', [
         'title'       => 'Reports',
-        'subtitle'    => 'Expired, expiring soon and low stock at a glance',
+        'subtitle'    => 'Expired, expiring soon, low stock and OK at a glance',
         'actionLabel' => 'Purchase orders →',
         'actionUrl'   => route('purchase-orders.index'),
     ])
 
-    {{-- 4 kad ringkasan --}}
+    {{-- Four summary cards --}}
     <div class="row g-3 mb-4">
         @foreach (['Expired', 'Expiring soon', 'Low stock', 'OK'] as $status)
             <div class="col-6 col-xl-3">
@@ -29,7 +29,7 @@
         @endforeach
     </div>
 
-        {{-- Borang filter --}}
+    {{-- Filter form --}}
     <form method="GET" action="{{ route('reports.index') }}" class="row g-2 filter-bar mb-3">
         <div class="col-md-3">
             <select name="status" class="form-select">
@@ -54,23 +54,24 @@
             </select>
         </div>
 
-        <div class="col-md-2">
+        <div class="col-md-3">
             <select name="days" class="form-select">
+                <option value="">Any expiry date</option>
                 @foreach ([7, 14, 30] as $d)
-                    <option value="{{ $d }}" {{ ($days ?? 7) == $d ? 'selected' : '' }}>
-                        Next {{ $d }} days
+                    <option value="{{ $d }}" {{ (string) ($days ?? '') === (string) $d ? 'selected' : '' }}>
+                        Expires within {{ $d }} days
                     </option>
                 @endforeach
             </select>
         </div>
 
-        <div class="col-md-4 d-flex gap-2">
+        <div class="col-md-3 d-flex gap-2">
             <button type="submit" class="btn btn-primary">Filter</button>
             <a href="{{ route('reports.index') }}" class="btn btn-outline-secondary">Clear</a>
         </div>
     </form>
 
-    {{-- Jadual hasil --}}
+    {{-- Results table --}}
     <div class="table-scroll">
         <table class="table table-bordered table-striped">
             <thead>
@@ -102,8 +103,9 @@
         </table>
     </div>
 
+    <div class="mt-3">
         {{ $ingredients->links() }}
-        
+    </div>
 
 </div>
 @endsection

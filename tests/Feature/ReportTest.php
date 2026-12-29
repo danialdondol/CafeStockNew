@@ -149,4 +149,43 @@ class ReportTest extends TestCase
 
         $pageTwo->assertViewHas('ingredients', fn ($paginator) => $paginator->count() === 3);
     }
+
+    // Days narrows the table to items expiring within that window
+    public function test_days_filter_limits_results_to_expiry_window(): void
+    {
+        // Expired Milk (-1 day) and Soon Butter (+3 days) are inside 7 days
+        $this->actingAs($this->user)
+            ->get(route('reports.index', ['days' => 7]))
+            ->assertViewHas('ingredients', fn ($paginator) => $paginator->total() === 2);
+
+        // Low Cheese expires in 30 days, so it joins at 30 days
+        $this->actingAs($this->user)
+            ->get(route('reports.index', ['days' => 30]))
+            ->assertViewHas('ingredients', fn ($paginator) => $paginator->total() === 3);
+
+        // Without days every ingredient is listed
+        $this->actingAs($this->user)
+            ->get(route('reports.index'))
+            ->assertViewHas('ingredients', fn ($paginator) => $paginator->total() === 4);
+    }
+
+    // Changing days does not change the status rule or the summary cards
+    public function test_days_filter_does_not_change_status_counts(): void
+    {
+        $response = $this->actingAs($this->user)
+            ->get(route('reports.index', ['status' => 'Expiring soon', 'days' => 30]));
+
+        $response->assertViewHas('counts', fn ($counts) => $counts == [
+            'Expired'       => 1,
+            'Expiring soon' => 1,
+            'Low stock'     => 1,
+            'OK'            => 1,
+        ]);
+
+        // Low Cheese expires in 30 days but its status stays Low stock (7-day rule)
+        $response->assertViewHas('ingredients', function ($paginator) {
+            return $paginator->total() === 1
+                && $paginator->first()->name === 'Soon Butter';
+        });
+    }
 }
