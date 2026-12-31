@@ -20,7 +20,7 @@
     <link href="https://fonts.bunny.net/css?family=playfair-display:400,500,600|nunito:400,600,700" rel="stylesheet">
 
     <!-- Scripts -->
-    @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+    @vite(['resources/sass/app.scss', 'resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
 <body class="app-body">
