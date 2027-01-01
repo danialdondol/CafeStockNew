@@ -40,7 +40,7 @@
 
                                     <form action="{{ route('suppliers.destroy', $supplier) }}"
                                           method="POST"
-                                          data-name="{{ $supplier->name }}" onsubmit="return confirm('Delete ' + this.dataset.name + '?')">
+                                          data-name="{{ $supplier->name }}" x-data @submit="if (!confirm('Delete ' + $el.dataset.name + '?')) $event.preventDefault()">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>

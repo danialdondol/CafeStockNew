@@ -43,7 +43,7 @@
 
                                     <form action="{{ route('categories.destroy', $category) }}"
                                           method="POST"
-                                          onsubmit="return confirm('Delete {{ $category->name }}?')">
+                                          x-data @submit="if (!confirm('Delete {{ $category->name }}?')) $event.preventDefault()">
                                         @csrf
                                         @method('DELETE')
                                         <button class="btn btn-sm btn-outline-danger">Delete</button>

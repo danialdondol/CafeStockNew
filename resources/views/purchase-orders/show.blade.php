@@ -116,7 +116,7 @@
             <a href="{{ route('purchase-orders.edit', $order) }}" class="btn btn-outline-secondary">Edit</a>
 
             <form method="POST" action="{{ route('purchase-orders.destroy', $order) }}" class="ms-auto"
-                  onsubmit="return confirm('Delete this Draft order?')">
+                  x-data @submit="if (!confirm('Delete this Draft order?')) $event.preventDefault()">
                 @csrf
                 @method('DELETE')
                 <button class="btn btn-outline-danger">Delete draft</button>
