@@ -24,8 +24,8 @@
     @stack('styles')
 </head>
 <body class="app-body">
-    <div class="app-shell">
-        <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
+    <div class="app-shell" x-data="{ sidebarOpen: false }" @keydown.escape.window="sidebarOpen = false">
+        <aside class="offcanvas-lg offcanvas-start app-sidebar" :class="{ 'show': sidebarOpen }" tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
             <div class="offcanvas-header d-lg-none">
                 <a class="app-brand" href="{{ url('/') }}">
                     <span class="app-brand__mark">
@@ -35,7 +35,7 @@
                         <span class="app-brand__name" id="appSidebarLabel">CaféStock</span>
                     </span>
                 </a>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Close navigation"></button>
+                <button type="button" class="btn-close btn-close-white" @click="sidebarOpen = false" aria-label="Close navigation"></button>
             </div>
 
             <div class="offcanvas-body app-sidebar__body">
@@ -150,11 +150,11 @@
                     <span>Good food. Good mood.</span>
                 </div>
             </div>
-        </aside>
+        </aside><div x-show="sidebarOpen" x-cloak x-transition.opacity @click="sidebarOpen = false" class="fixed inset-0 z-[1040] bg-black/50 lg:hidden"></div>
 
         <div class="app-main">
             <header class="app-topbar">
-                <button class="app-menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#appSidebar" aria-controls="appSidebar" aria-label="Open navigation">
+                <button class="app-menu-toggle d-lg-none" type="button" @click="sidebarOpen = true" :aria-expanded="sidebarOpen.toString()" aria-controls="appSidebar" aria-label="Open navigation">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M4 7h16M4 12h16M4 17h16"/>
                     </svg>
