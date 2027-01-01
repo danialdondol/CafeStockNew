@@ -163,12 +163,12 @@
                 <span class="app-topbar__brand d-lg-none">CaféStock</span>
 
                 <div class="app-topbar__actions">
-                    <div class="dropdown">
-                        <button class="app-user dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <div class="dropdown" x-data="{ open: false }" @click.outside="open = false" @keydown.escape.window="open = false">
+                        <button class="app-user dropdown-toggle" type="button" @click="open = !open" :aria-expanded="open.toString()">
                             <span class="app-avatar">{{ strtoupper(substr(Auth::user()->name ?? 'U', 0, 1)) }}</span>
                             <span class="app-user__name d-none d-sm-inline">{{ Auth::user()->name }}</span>
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end">
+                        <ul class="dropdown-menu dropdown-menu-end" data-bs-popper="static" :class="{ 'show': open }">
                             @if (Route::has('profile.edit'))
                                 <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Profile</a></li>
                             @endif
