@@ -20,12 +20,12 @@
     <link href="https://fonts.bunny.net/css?family=playfair-display:400,500,600|nunito:400,600,700" rel="stylesheet">
 
     <!-- Scripts -->
-    @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+    @vite(['resources/sass/app.scss', 'resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
 <body class="app-body">
-    <div class="app-shell">
-        <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
+    <div class="app-shell" x-data="{ sidebarOpen: false }" @keydown.escape.window="sidebarOpen = false">
+        <aside class="offcanvas-lg offcanvas-start app-sidebar" :class="{ 'show': sidebarOpen }" tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
             <div class="offcanvas-header d-lg-none">
                 <a class="app-brand" href="{{ url('/') }}">
                     <span class="app-brand__mark">
@@ -35,7 +35,7 @@
                         <span class="app-brand__name" id="appSidebarLabel">CaféStock</span>
                     </span>
                 </a>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Close navigation"></button>
+                <button type="button" class="btn-close btn-close-white" @click="sidebarOpen = false" aria-label="Close navigation"></button>
             </div>
 
             <div class="offcanvas-body app-sidebar__body">
@@ -150,11 +150,11 @@
                     <span>Good food. Good mood.</span>
                 </div>
             </div>
-        </aside>
+        </aside><div x-show="sidebarOpen" x-cloak x-transition.opacity @click="sidebarOpen = false" class="fixed inset-0 z-[1040] bg-black/50 lg:hidden"></div>
 
         <div class="app-main">
             <header class="app-topbar">
-                <button class="app-menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#appSidebar" aria-controls="appSidebar" aria-label="Open navigation">
+                <button class="app-menu-toggle d-lg-none" type="button" @click="sidebarOpen = true" :aria-expanded="sidebarOpen.toString()" aria-controls="appSidebar" aria-label="Open navigation">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M4 7h16M4 12h16M4 17h16"/>
                     </svg>
@@ -163,12 +163,12 @@
                 <span class="app-topbar__brand d-lg-none">CaféStock</span>
 
                 <div class="app-topbar__actions">
-                    <div class="dropdown">
-                        <button class="app-user dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <div class="dropdown" x-data="{ open: false }" @click.outside="open = false" @keydown.escape.window="open = false">
+                        <button class="app-user dropdown-toggle" type="button" @click="open = !open" :aria-expanded="open.toString()">
                             <span class="app-avatar">{{ strtoupper(substr(Auth::user()->name ?? 'U', 0, 1)) }}</span>
                             <span class="app-user__name d-none d-sm-inline">{{ Auth::user()->name }}</span>
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end">
+                        <ul class="dropdown-menu dropdown-menu-end" data-bs-popper="static" :class="{ 'show': open }">
                             @if (Route::has('profile.edit'))
                                 <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Profile</a></li>
                             @endif

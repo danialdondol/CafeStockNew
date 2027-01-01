@@ -90,7 +90,7 @@
                             <a href="{{ route('ingredients.show', $ingredient) }}" class="btn btn-sm btn-outline-secondary">View</a>
                             <a href="{{ route('ingredients.edit', $ingredient) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
                             <form action="{{ route('ingredients.destroy', $ingredient) }}" method="POST"
-                                  onsubmit="return confirm('Delete this ingredient?')">
+                                  x-data @submit="if (!confirm('Delete this ingredient?')) $event.preventDefault()">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
